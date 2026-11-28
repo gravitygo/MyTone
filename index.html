@@ -1,0 +1,2994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIELAB &amp; Matsuda Perceptual Color Harmony Studio</title>
+  <style>
+    :root {
+      --bg: #0d1015;
+      --surface: #151922;
+      --elevated: #1d222e;
+      --border: #2b3242;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --accent-dark: #064e3b;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --sky: #38bdf8;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(21, 25, 34, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .vector-pill {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vector-pill .label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .vector-pill .val {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 980px) {
+      .grid-12 {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .col-7 { grid-column: span 7; }
+      .col-5 { grid-column: span 5; }
+      .col-6 { grid-column: span 6; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .card-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Buttons & Inputs */
+    button, .btn-label {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+      user-select: none;
+    }
+
+    button:hover, .btn-label:hover {
+      border-color: #4b5563;
+      background: #252c3b;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #052e16;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+      border-color: #34d399;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.7rem;
+      border-radius: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #0d1015;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    }
+
+    /* 4-Step Eyedropper Cards */
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .step-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .step-btn {
+      flex-direction: column;
+      align-items: stretch;
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(29, 34, 46, 0.7);
+    }
+
+    .step-btn.active {
+      border: 2px solid var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .step-tag {
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      flex-shrink: 0;
+    }
+
+    .step-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .step-hex {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .instruction-bar {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 0.76rem;
+    }
+
+    .badge-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #000;
+      font-weight: 800;
+      font-size: 0.72rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Photo Viewport */
+    .viewport {
+      position: relative;
+      width: 100%;
+      min-height: 270px;
+      max-height: 400px;
+      background: #07090c;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #photoCanvas {
+      max-width: 100%;
+      max-height: 400px;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .overlay-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 15;
+      background: rgba(13, 16, 21, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      pointer-events: none;
+    }
+
+    .hold-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 15;
+      background: rgba(13, 16, 21, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+    }
+
+    .pin {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      margin-left: -10px;
+      margin-top: -10px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.78);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    }
+
+    .hidden { display: none !important; }
+
+    #loupeBox {
+      position: absolute;
+      z-index: 25;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .loupe-ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      overflow: hidden;
+      background: #000;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+    }
+
+    .loupe-cross {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .loupe-cross::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 0 1px #000;
+    }
+
+    #loupeReadout {
+      margin-top: 4px;
+      background: rgba(0,0,0,0.9);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.65rem;
+      color: #fff;
+    }
+
+    /* WB Controls Box */
+    .sub-box {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-top: 12px;
+    }
+
+    .slider-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .slider-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .slider-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .slider-foot {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.64rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* Manual Hex Details */
+    details {
+      margin-top: 10px;
+    }
+
+    summary {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .manual-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+      background: var(--surface);
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .hex-input-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .hex-input-row input[type="color"] {
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .hex-input-row input[type="text"] {
+      width: 100%;
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+    }
+
+    /* Metrics Panel */
+    .metric-card {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .metric-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: #d1d5db;
+    }
+
+    .metric-main {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 3px;
+    }
+
+    .scale-bar {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .scale-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: #fff;
+      box-shadow: 0 0 5px #000;
+      transform: translateX(-50%);
+    }
+
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.62rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .metric-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .envelope-box {
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.75rem;
+      margin-top: 8px;
+    }
+
+    .env-good {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .env-bad {
+      background: rgba(244, 63, 94, 0.12);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+    }
+
+    /* Matsuda Wheel & Templates */
+    .tpl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .tpl-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .tpl-btn {
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 8px 10px;
+    }
+
+    .tpl-btn.active {
+      background: var(--accent);
+      color: #052e16;
+      border-color: var(--accent);
+    }
+
+    .tpl-btn small {
+      font-size: 0.64rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    .wheel-stage {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+      margin: 14px auto;
+    }
+
+    #harmonyWheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      cursor: crosshair;
+      touch-action: none;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.15);
+    }
+
+    #wheelMarker {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      margin-left: -11px;
+      margin-top: -11px;
+      border-radius: 50%;
+      border: 2.5px solid #fff;
+      box-shadow: 0 0 0 2px #000;
+      pointer-events: none;
+    }
+
+    .sector-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .sector-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+    }
+
+    .sector-pill.off {
+      opacity: 0.45;
+    }
+
+    /* Interactive 3-Piece Outfit Builder + Jewelry */
+    .slot-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .slot-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .slot-card {
+      background: var(--elevated);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      position: relative;
+    }
+
+    .slot-card.active-target {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+    }
+
+    .slot-card.locked {
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .slot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .slot-role {
+      font-size: 0.66rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .slot-swatch-preview {
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 9px;
+      margin-bottom: 5px;
+    }
+
+    .slot-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .slot-meta {
+      font-size: 0.65rem;
+      color: var(--muted);
+    }
+
+    /* Shortlisted Swatches Grid */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .swatch-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .swatch-btn {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      height: 62px;
+      padding: 8px 9px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      text-align: left;
+      position: relative;
+    }
+
+    .swatch-btn.dimmed {
+      opacity: 0.24;
+      filter: grayscale(0.6);
+    }
+
+    .swatch-btn .score-tag {
+      position: absolute;
+      top: 5px;
+      right: 6px;
+      font-size: 0.58rem;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.65);
+      color: #fff;
+    }
+
+    /* Jewelry Metal Selector */
+    .metal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .metal-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .metal-card {
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: var(--elevated);
+      border: 1.5px solid var(--border);
+    }
+
+    .metal-card.selected {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .metal-disc {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      box-shadow: inset -3px -3px 6px rgba(0,0,0,0.45), inset 2px 2px 4px rgba(255,255,255,0.5);
+    }
+
+    .rec-pill {
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    /* Avatar Preview Stage */
+    .avatar-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 620px) {
+      .avatar-layout {
+        grid-template-columns: 220px 1fr;
+      }
+    }
+
+    .mannequin-box {
+      background: radial-gradient(circle at 50% 25%, #262d3d 0%, #11151d 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bleed-pill {
+      margin-top: 6px;
+      font-size: 0.66rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      text-align: center;
+    }
+
+    /* Hair Grid */
+    .hair-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .hair-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hair-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .hair-card {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hair-card.active {
+      border-color: var(--accent);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    /* Toast */
+    #toastArea {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--elevated);
+      color: #fff;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="pulse-dot"></span>
+        <div>
+          <h1>CIELAB &amp; Matsuda Perceptual Color Harmony Studio</h1>
+          <p>Zero-dependency colorimetric analyzer, bidirectional outfit shortlister &amp; jewelry metal scorer.</p>
+        </div>
+      </div>
+
+      <div class="vector-pill">
+        <div>
+          <div class="label">3D Skin Vector</div>
+          <div id="headerVectorSummary" class="val mono">ITA 25.4&deg; &bull; h* 62.1&deg; &bull; C* 26.8</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ROW 1: PHOTO CALIBRATION + CONTINUOUS CIELAB VECTOR -->
+    <div class="grid-12">
+
+      <!-- Left 7 Cols: Photo Input, Live WB Filter, 4-Step Eyedropper -->
+      <section class="card col-7">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">1. Calibrated Photo &amp; 4-Step Eyedropper</h2>
+            <p class="card-sub">Fix yellow/blue lighting cast visually on the photo first, then sample Eye, Jaw/Neck Skin &amp; Hair.</p>
+          </div>
+
+          <div class="btn-group">
+            <button id="pasteImageBtn" type="button" class="btn-primary">Paste Image</button>
+            <label class="btn-label">
+              Upload
+              <input type="file" id="photoInput" accept="image/*" />
+            </label>
+            <label class="btn-label">
+              Selfie
+              <input type="file" id="cameraInput" accept="image/*" capture="user" />
+            </label>
+            <button id="resetDemoBtn" type="button">Demo</button>
+          </div>
+        </div>
+
+        <!-- 4-Step Guided Eyedropper Buttons -->
+        <div class="step-grid">
+          <button type="button" data-step="white" class="step-btn">
+            <div class="step-top">
+              <span class="step-tag" style="color: var(--sky);">Step 0 &bull; White Ref</span>
+              <span id="dotWhite" class="swatch-dot" style="background: #F4F4F2;"></span>
+            </div>
+            <div class="step-name">White Card / Wall</div>
+            <div id="labelWhite" class="step-hex mono">Auto-Zero Cast</div>
+          </button>
+
+          <button type="button" data-step="eye" class="step-btn active">
+            <div class="step-top">
+              <span class="step-tag" style="color: var(--accent);">Step 1 &bull; Iris</span>
+              <span id="dotEye" class="swatch-dot" style="background: #291D16;"></span>
+            </div>
+            <div class="step-name">Eye Iris</div>
+            <div id="labelEye" class="step-hex mono">#291D16</div>
+          </button>
+
+          <button type="button" data-step="skin" class="step-btn">
+            <div class="step-top">
+              <span class="step-tag" style="color: var(--amber);">Step 2 &bull; Jaw/Neck</span>
+              <span id="dotSkin" class="swatch-dot" style="background: #BA8963;"></span>
+            </div>
+            <div class="step-name">Skin Tone</div>
+            <div id="labelSkin" class="step-hex mono">#BA8963</div>
+          </button>
+
+          <button type="button" data-step="hair" class="step-btn">
+            <div class="step-top">
+              <span class="step-tag" style="color: #c084fc;">Step 3 &bull; Root</span>
+              <span id="dotHair" class="swatch-dot" style="background: #1A1715;"></span>
+            </div>
+            <div class="step-name">Hair Color</div>
+            <div id="labelHair" class="step-hex mono">#1A1715</div>
+          </button>
+        </div>
+
+        <div class="instruction-bar">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span id="stepBadgeNum" class="badge-num">1</span>
+            <span id="stepInstructionText"><strong>Step 1 (Eye Iris):</strong> Tap the colored ring of your iris (avoid white reflections).</span>
+          </div>
+          <span class="mono" style="font-size:0.65rem; color:var(--muted);">5&times;5 avg</span>
+        </div>
+
+        <!-- Photo Viewport -->
+        <div id="photoViewport" class="viewport">
+          <canvas id="photoCanvas"></canvas>
+
+          <div id="filterOverlayBadge" class="overlay-badge mono">Live WB Filter: Neutral (0 b*, 0 a*)</div>
+          <button id="compareOriginalBtn" type="button" class="hold-btn">Hold: Raw Unfiltered</button>
+
+          <!-- 4x Zoom Loupe -->
+          <div id="loupeBox" class="hidden">
+            <div class="loupe-ring">
+              <canvas id="loupeCanvas" width="78" height="78"></canvas>
+              <div class="loupe-cross"></div>
+            </div>
+            <div id="loupeReadout" class="mono">#BA8963</div>
+          </div>
+
+          <!-- Sample Pins -->
+          <div id="pinWhite" class="pin hidden" style="border: 2px solid var(--sky);">0</div>
+          <div id="pinEye" class="pin hidden" style="border: 2px solid var(--accent);">1</div>
+          <div id="pinSkin" class="pin hidden" style="border: 2px solid var(--amber);">2</div>
+          <div id="pinHair" class="pin hidden" style="border: 2px solid #c084fc;">3</div>
+        </div>
+
+        <!-- Live Visual White-Balance Sliders -->
+        <div class="sub-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <div style="font-size:0.78rem; font-weight:700; color:#fff;">Live Visual White-Balance Filter (Applied Directly to Photo)</div>
+              <div style="font-size:0.7rem; color:var(--muted);">Slide until whites look neutral white and skin matches a mirror.</div>
+            </div>
+            <button id="resetWbBtn" type="button" class="btn-sm">Reset WB</button>
+          </div>
+
+          <div class="slider-grid">
+            <div class="slider-card">
+              <div class="slider-head">
+                <span>Temperature (Blue &harr; Yellow)</span>
+                <span id="wbTempValue" class="mono" style="color:var(--amber);">0 b*</span>
+              </div>
+              <input type="range" id="wbTempSlider" min="-30" max="30" value="0" style="background: linear-gradient(to right, #3b82f6, #9ca3af, #eab308);" />
+              <div class="slider-foot">
+                <span>&larr; Fix Yellow Bulb</span>
+                <span>Fix Blue Shade &rarr;</span>
+              </div>
+            </div>
+
+            <div class="slider-card">
+              <div class="slider-head">
+                <span>Tint (Green &harr; Magenta)</span>
+                <span id="wbTintValue" class="mono" style="color:var(--accent);">0 a*</span>
+              </div>
+              <input type="range" id="wbTintSlider" min="-20" max="20" value="0" style="background: linear-gradient(to right, #10b981, #9ca3af, #ec4899);" />
+              <div class="slider-foot">
+                <span>&larr; Add Green</span>
+                <span>Add Magenta &rarr;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Manual Hex / Color Picker Fallback -->
+          <details>
+            <summary>Manual Hex / Color-Picker Fallback (Works without Photo Upload)</summary>
+            <div class="manual-grid">
+              <div>
+                <label style="font-size:0.66rem; color:var(--muted);">Eye Iris Hex</label>
+                <div class="hex-input-row">
+                  <input type="color" id="manualEyePicker" value="#291D16" />
+                  <input type="text" id="manualEyeHex" value="#291D16" maxlength="7" class="mono" />
+                </div>
+              </div>
+              <div>
+                <label style="font-size:0.66rem; color:var(--muted);">Jaw/Neck Skin Hex</label>
+                <div class="hex-input-row">
+                  <input type="color" id="manualSkinPicker" value="#BA8963" />
+                  <input type="text" id="manualSkinHex" value="#BA8963" maxlength="7" class="mono" />
+                </div>
+              </div>
+              <div>
+                <label style="font-size:0.66rem; color:var(--muted);">Hair Root Hex</label>
+                <div class="hex-input-row">
+                  <input type="color" id="manualHairPicker" value="#1A1715" />
+                  <input type="text" id="manualHairHex" value="#1A1715" maxlength="7" class="mono" />
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Right 5 Cols: Continuous 3D CIELAB Coordinates -->
+      <section class="card col-5">
+        <div class="card-header">
+          <div>
+            <span class="mono" style="font-size:0.68rem; color:var(--accent); font-weight:700;">2. CONTINUOUS COLORIMETRY</span>
+            <h2 class="card-title">3D CIELAB Skin &amp; Contrast Vector</h2>
+            <p class="card-sub">Replaces broad 12-season buckets with continuous perceptual metrics (<span class="mono">ITA&deg;</span>, <span class="mono">h*</span>, <span class="mono">C*</span>, <span class="mono">&Delta;L*</span>).</p>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-top">
+            <span>Melanin Depth (ITA&deg;)</span>
+            <span id="itaValueBadge" class="mono" style="color:var(--amber); font-weight:800;">25.4&deg;</span>
+          </div>
+          <div id="itaCategoryText" class="metric-main">Intermediate Tan / Olive (10&deg; to 28&deg;)</div>
+          <div class="scale-bar" style="background: linear-gradient(to right, #3b2316, #7a4b32, #b8845c, #ddb38e, #f3d7be);">
+            <div id="itaMarker" class="scale-marker" style="left: 58%;"></div>
+          </div>
+          <div class="scale-labels mono">
+            <span>-30&deg; Deep</span>
+            <span>10&deg;</span>
+            <span>28&deg;</span>
+            <span>41&deg;</span>
+            <span>55&deg;+ Light</span>
+          </div>
+        </div>
+
+        <div class="metric-card">
+          <div class="metric-top">
+            <span>Undertone Hue Angle (h* = arctan2(b*, a*))</span>
+            <span id="hueAngleBadge" class="mono" style="color:var(--accent); font-weight:800;">62.1&deg;</span>
+          </div>
+          <div id="undertoneVectorText" class="metric-main">Golden-Olive Axis (High b*, Moderate a*)</div>
+          <div class="scale-bar" style="background: linear-gradient(to right, #e16b7c, #d9826c, #c9965b, #b5a34e);">
+            <div id="hueAngleMarker" class="scale-marker" style="left: 72%;"></div>
+          </div>
+          <div class="scale-labels mono">
+            <span>35&deg; Rose/Cool</span>
+            <span>52&deg; Neutral</span>
+            <span>60&deg;+ Golden-Olive</span>
+          </div>
+        </div>
+
+        <div class="metric-split">
+          <div class="metric-card" style="margin-bottom:0;">
+            <div style="font-size:0.7rem; color:var(--muted);">Skin Chroma (C*)</div>
+            <div id="skinChromaText" class="metric-main mono">26.8</div>
+            <div id="skinChromaDesc" style="font-size:0.7rem; color:var(--accent); margin-top:2px;">Moderate / Balanced</div>
+          </div>
+
+          <div class="metric-card" style="margin-bottom:0;">
+            <div style="font-size:0.7rem; color:var(--muted);">Facial Contrast (&Delta;L*)</div>
+            <div id="contrastDeltaText" class="metric-main mono">51.2 L*</div>
+            <div id="contrastDesc" style="font-size:0.7rem; color:var(--amber); margin-top:2px;">High Luminance Spread</div>
+          </div>
+        </div>
+
+        <div class="envelope-box env-good">
+          <strong style="color:#6ee7b7;">&check; Mathematical Shopping Target</strong>
+          <p id="targetEnvelopeText" style="margin-top:3px; color:#d1d5db;">
+            Keep garment Lightness <span class="mono">L* 14–60</span> and Chroma <span class="mono">C* 12–50</span> so clothes match your natural contrast without overwhelming your face.
+          </p>
+        </div>
+
+        <div class="envelope-box env-bad">
+          <strong style="color:#fda4af;">&times; Simultaneous Contrast Traps</strong>
+          <p id="avoidEnvelopeText" style="margin-top:3px; color:#d1d5db;">
+            Avoid <span class="mono">C* &gt; 60</span> neons (causes jawline color bleed) and <span class="mono">h* 82&deg;–102&deg;</span> sallow yellow-greens.
+          </p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ROW 2: MATSUDA HARMONY WHEEL + INTERACTIVE 3-PIECE OUTFIT BUILDER & JEWELRY -->
+    <div class="grid-12">
+
+      <!-- Left 5 Cols: Matsuda Wheel & Harmony Templates -->
+      <section class="card col-5">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">3. Matsuda Perceptual Color Wheel</h2>
+            <p class="card-sub">Anchored to skin hue <span id="wheelSkinHueLabel" class="mono" style="color:var(--accent);">62.1&deg;</span>. Click wheel to assign color to the active garment slot.</p>
+          </div>
+
+          <div class="btn-group">
+            <button id="toggleDimBtn" type="button" class="btn-sm btn-primary">Filter: Safe Zones</button>
+          </div>
+        </div>
+
+        <!-- V, I, Y, X Template Selector -->
+        <div class="tpl-grid">
+          <button type="button" data-template="Y" class="tpl-btn active">
+            <span>Y-Type (Split)</span>
+            <small>2 Warm + 1 Cool</small>
+          </button>
+          <button type="button" data-template="V" class="tpl-btn">
+            <span>V-Type (Tonal)</span>
+            <small>1 Wide Earth Arc</small>
+          </button>
+          <button type="button" data-template="I" class="tpl-btn">
+            <span>I-Type (Contrast)</span>
+            <small>Warm vs. Cool</small>
+          </button>
+          <button type="button" data-template="X" class="tpl-btn">
+            <span>X-Type (Wide)</span>
+            <small>Max Shopping Range</small>
+          </button>
+        </div>
+
+        <!-- Template How-to-Wear Info -->
+        <div class="sub-box" style="margin-top:0; margin-bottom:10px; padding:10px 12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+            <strong id="tplGuideTitle" style="font-size:0.78rem; color:#fff;">Y-Type: Split-Complementary</strong>
+            <span id="tplGuideVibe" style="font-size:0.68rem; color:var(--amber); font-weight:700;">Balanced &amp; Versatile</span>
+          </div>
+          <p id="tplGuideHowToWear" style="font-size:0.72rem; color:#d1d5db;">
+            Pair Jacket + Pants from the warm wings (e.g., olive jacket + cream/brown pants) and use the opposite cool slice for your Inner Tee (deep navy) — or vice versa.
+          </p>
+        </div>
+
+        <!-- Depth Ring Slice Selector -->
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span style="font-size:0.72rem; color:var(--muted); font-weight:600;">Wheel Depth Ring:</span>
+          <div class="btn-group">
+            <button type="button" data-lslice="deep" class="lslice-btn btn-sm btn-primary">Deep L*</button>
+            <button type="button" data-lslice="mid" class="lslice-btn btn-sm">Mid L*</button>
+            <button type="button" data-lslice="light" class="lslice-btn btn-sm">Light L*</button>
+          </div>
+        </div>
+
+        <!-- Wheel Canvas -->
+        <div class="wheel-stage">
+          <canvas id="harmonyWheel"></canvas>
+          <div id="wheelMarker"></div>
+        </div>
+
+        <!-- Sector On/Off Pills -->
+        <div style="margin-top:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.74rem; font-weight:700;">Toggle Sectors On / Off</span>
+            <button id="enableAllSectorsBtn" type="button" class="btn-sm">All On</button>
+          </div>
+          <div id="sectorPillsContainer" class="sector-pills"></div>
+        </div>
+      </section>
+
+      <!-- Right 7 Cols: Interactive 3-Piece Outfit Builder (Jacket / Inner Tee / Pants) + Jewelry + Live Mannequin -->
+      <section class="card col-7">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">4. Interactive Outfit &amp; Jewelry Shortlister</h2>
+            <p class="card-sub">Lock <strong>Jacket</strong>, <strong>Inner Tee</strong>, or <strong>Pants</strong> first — the remaining slots automatically shortlist compatible shades.</p>
+          </div>
+
+          <div class="btn-group">
+            <button id="autoCompleteBtn" type="button" class="btn-sm btn-primary">Auto-Complete</button>
+            <button id="clearLocksBtn" type="button" class="btn-sm">Clear Locks</button>
+          </div>
+        </div>
+
+        <!-- 3 Garment Slots: Jacket / Inner Tee / Pants -->
+        <div class="slot-grid">
+          <!-- Slot 1: Jacket / Overshirt -->
+          <div id="slotCard-jacket" class="slot-card active-target" data-slot="jacket">
+            <div class="slot-head">
+              <span class="slot-role">1. Jacket / Overshirt</span>
+              <button type="button" class="lock-toggle-btn btn-sm" data-lock="jacket" title="Lock or unlock this garment">Unlocked</button>
+            </div>
+            <div id="slotPreview-jacket" class="slot-swatch-preview" style="background:#3D5229;">
+              <span id="slotHex-jacket" class="mono" style="font-size:0.7rem; font-weight:700; color:#fff;">#3D5229</span>
+              <span id="slotActiveBadge-jacket" style="font-size:0.62rem; background:rgba(0,0,0,0.6); padding:2px 6px; border-radius:999px; color:#6ee7b7;">Editing</span>
+            </div>
+            <div id="slotName-jacket" class="slot-title">Olive Overshirt</div>
+            <div id="slotMetrics-jacket" class="slot-meta mono">L* 32 &bull; C* 26</div>
+          </div>
+
+          <!-- Slot 2: Inner Tee -->
+          <div id="slotCard-tee" class="slot-card" data-slot="tee">
+            <div class="slot-head">
+              <span class="slot-role">2. Inner Tee (Collar)</span>
+              <button type="button" class="lock-toggle-btn btn-sm" data-lock="tee" title="Lock or unlock this garment">Unlocked</button>
+            </div>
+            <div id="slotPreview-tee" class="slot-swatch-preview" style="background:#EAE2D3;">
+              <span id="slotHex-tee" class="mono" style="font-size:0.7rem; font-weight:700; color:#111;">#EAE2D3</span>
+              <span id="slotActiveBadge-tee" class="hidden" style="font-size:0.62rem; background:rgba(0,0,0,0.75); padding:2px 6px; border-radius:999px; color:#6ee7b7;">Editing</span>
+            </div>
+            <div id="slotName-tee" class="slot-title">Warm Ecru Tee</div>
+            <div id="slotMetrics-tee" class="slot-meta mono">L* 90 &bull; C* 10</div>
+          </div>
+
+          <!-- Slot 3: Pants -->
+          <div id="slotCard-pants" class="slot-card" data-slot="pants">
+            <div class="slot-head">
+              <span class="slot-role">3. Pants / Trousers</span>
+              <button type="button" class="lock-toggle-btn btn-sm" data-lock="pants" title="Lock or unlock this garment">Unlocked</button>
+            </div>
+            <div id="slotPreview-pants" class="slot-swatch-preview" style="background:#3A281E;">
+              <span id="slotHex-pants" class="mono" style="font-size:0.7rem; font-weight:700; color:#fff;">#3A281E</span>
+              <span id="slotActiveBadge-pants" class="hidden" style="font-size:0.62rem; background:rgba(0,0,0,0.75); padding:2px 6px; border-radius:999px; color:#6ee7b7;">Editing</span>
+            </div>
+            <div id="slotName-pants" class="slot-title">Espresso Chinos</div>
+            <div id="slotMetrics-pants" class="slot-meta mono">L* 19 &bull; C* 13</div>
+          </div>
+        </div>
+
+        <!-- Shortlisted Harmonic Swatches for the Selected Slot -->
+        <div class="sub-box" style="margin-top:0; margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
+            <div>
+              <span style="font-size:0.76rem; font-weight:800; color:#fff;">
+                Shortlisted Swatches for: <span id="activeSlotHeading" style="color:var(--accent);">1. Jacket / Overshirt</span>
+              </span>
+              <p id="shortlistRuleNote" style="font-size:0.69rem; color:var(--muted); margin-top:2px;">
+                Tap any swatch to assign &amp; lock this slot, automatically filtering the remaining two garments.
+              </p>
+            </div>
+            <label class="btn-label btn-sm">
+              Custom Hex
+              <input type="color" id="slotCustomColorPicker" value="#3D5229" style="width:16px; height:16px; border:none; background:transparent; cursor:pointer;" />
+            </label>
+          </div>
+
+          <div id="shortlistedSwatchesGrid" class="swatch-grid"></div>
+        </div>
+
+        <!-- Jewelry / Watch Metal Recommendation Bar -->
+        <div class="sub-box" style="margin-top:0; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <div>
+              <span style="font-size:0.76rem; font-weight:800; color:#fff;">Jewelry, Watch &amp; Hardware Metal</span>
+              <span id="metalAdviceSub" style="font-size:0.69rem; color:var(--muted); display:block;">Scored mathematically against your skin hue angle h* &amp; chroma C*.</span>
+            </div>
+          </div>
+          <div id="metalGrid" class="metal-grid"></div>
+        </div>
+
+        <!-- Live Layered Mannequin Preview + Jawline Bleed & Tan Fade -->
+        <div class="avatar-layout">
+          <div class="mannequin-box">
+            <svg viewBox="0 0 220 275" style="width:100%; max-width:205px; height:auto;">
+              <defs>
+                <linearGradient id="jawReflectGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="55%" id="skinStopTop" stop-color="#BA8963" />
+                  <stop offset="100%" id="skinStopJaw" stop-color="#B58660" />
+                </linearGradient>
+                <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" id="metalStop1" stop-color="#F6E27A" />
+                  <stop offset="50%" id="metalStop2" stop-color="#D4AF37" />
+                  <stop offset="100%" id="metalStop3" stop-color="#996515" />
+                </linearGradient>
+              </defs>
+
+              <!-- Hair Back -->
+              <path id="avHairBack" d="M72,42 C72,14 148,14 148,42 L151,74 L69,74 Z" fill="#1A1715" />
+              <!-- Neck -->
+              <path id="avNeck" d="M96,80 L124,80 L127,112 L93,112 Z" fill="#9E7250" />
+              <!-- Head / Face -->
+              <path id="avFace" d="M84,34 C84,20 136,20 136,34 L134,63 C134,78 122,87 110,87 C98,87 86,78 86,63 Z" fill="url(#jawReflectGrad)" />
+              <!-- Hair Front -->
+              <path id="avHairFront" d="M82,39 C84,21 110,19 110,29 C110,19 136,21 138,39 C133,29 119,28 110,34 C101,28 87,29 82,39 Z" fill="#1A1715" />
+              <!-- Brows & Eyes -->
+              <path id="avBrows" d="M92,46 Q99,44 105,46 M115,46 Q121,44 128,46" stroke="#1A1715" stroke-width="2.2" fill="none" stroke-linecap="round" />
+              <circle cx="99" cy="52" r="3.4" fill="#F8FAFC" />
+              <circle id="avEyeL" cx="99" cy="52" r="2.2" fill="#291D16" />
+              <circle cx="121" cy="52" r="3.4" fill="#F8FAFC" />
+              <circle id="avEyeR" cx="121" cy="52" r="2.2" fill="#291D16" />
+              <!-- Mouth -->
+              <path d="M103,71 Q110,74 117,71" stroke="rgba(95,38,38,0.55)" stroke-width="1.9" fill="none" stroke-linecap="round" />
+
+              <!-- Pants / Trousers -->
+              <path id="avPants" d="M74,178 L146,178 L152,268 L115,268 L110,206 L105,268 L68,268 Z" fill="#3A281E" />
+              <!-- Belt & Jewelry Buckle -->
+              <rect x="74" y="172" width="72" height="8" rx="2" fill="#171412" />
+              <rect x="104" y="171" width="12" height="10" rx="2" fill="url(#metalGrad)" />
+
+              <!-- Inner Tee Base (Visible at Neckline & Center Torso) -->
+              <path id="avTee" d="M62,106 L94,98 Q110,114 126,98 L158,106 L154,176 L66,176 Z" fill="#EAE2D3" />
+              <!-- Subtle Neck Chain Jewelry -->
+              <path d="M96,102 Q110,122 124,102" stroke="url(#metalGrad)" stroke-width="2" fill="none" />
+
+              <!-- Arms (Jacket Sleeves) & Hands + Watch -->
+              <path id="avSleeves" d="M62,106 L44,174 L60,178 L72,126 L148,126 L160,178 L176,174 L158,106 Z" fill="#3D5229" />
+              <!-- Hands -->
+              <circle id="avHandL" cx="51" cy="183" r="7" fill="#BA8963" />
+              <circle id="avHandR" cx="169" cy="183" r="7" fill="#BA8963" />
+              <!-- Watch / Bracelet on Left Wrist -->
+              <rect x="44" y="173" width="14" height="5" rx="2" fill="url(#metalGrad)" />
+
+              <!-- Open Jacket / Overshirt Left & Right Panels -->
+              <path id="avJacketL" d="M62,106 L93,98 L98,178 L64,178 Z" fill="#3D5229" />
+              <path id="avJacketR" d="M158,106 L127,98 L122,178 L156,178 Z" fill="#3D5229" />
+              <!-- Jacket Lapel / Edge Shading -->
+              <line x1="93" y1="98" x2="98" y2="178" stroke="rgba(0,0,0,0.35)" stroke-width="1.5" />
+              <line x1="127" y1="98" x2="122" y2="178" stroke="rgba(0,0,0,0.35)" stroke-width="1.5" />
+            </svg>
+
+            <div id="bleedStatusPill" class="bleed-pill mono" style="color:#6ee7b7;">
+              Jaw Bleed (Inner Tee): Low &amp; Clean
+            </div>
+          </div>
+
+          <!-- Outfit Evaluation & Tan Fade Simulator -->
+          <div class="sub-box" style="margin-top:0; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                <span id="outfitScoreBadge" style="font-size:0.72rem; font-weight:800; padding:3px 9px; border-radius:999px; background:rgba(16,185,129,0.2); color:#6ee7b7; border:1px solid rgba(16,185,129,0.4);">
+                  Outfit Harmony: 96% Match
+                </span>
+                <button id="copyOutfitBtn" type="button" class="btn-sm">Copy Hexes</button>
+              </div>
+
+              <h3 id="outfitHeadline" style="font-size:0.88rem; font-weight:800; color:#fff;">Clean Contrast &amp; Low Chin Bounce</h3>
+              <p id="outfitExplanation" style="font-size:0.75rem; color:#d1d5db; margin-top:4px; line-height:1.45;">
+                Your <strong>Warm Ecru Inner Tee</strong> keeps chin reflection neutral, framed cleanly by the deeper <strong>Olive Overshirt</strong> (&Delta;L* 58) and anchored by <strong>Espresso Chinos</strong>.
+              </p>
+
+              <div id="jewelrySummaryBox" style="margin-top:10px; padding:8px 10px; border-radius:10px; background:var(--surface); border:1px solid var(--border); font-size:0.73rem;">
+                <strong style="color:#fcd34d;">Jewelry Match:</strong> <span id="jewelryVerdictText">Warm Gold harmonizes with your golden-olive h* 62.1&deg; undertone.</span>
+              </div>
+            </div>
+
+            <!-- Tan Fade Simulator -->
+            <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+              <div style="display:flex; justify-content:space-between; font-size:0.72rem; margin-bottom:5px;">
+                <span style="font-weight:700;">Tan Fade Simulator (Shifts Skin L*)</span>
+                <span id="tanSliderLabel" class="mono" style="color:var(--amber); font-weight:700;">0 L* (Photo)</span>
+              </div>
+              <input type="range" id="tanFadeSlider" min="-10" max="16" value="0" />
+              <div class="slider-foot">
+                <span>Deeper Beach Tan</span>
+                <span>Photo</span>
+                <span>Faded Baseline</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ROW 3: ALGORITHMIC HAIR COLOR RECOMMENDATIONS -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <span class="mono" style="font-size:0.68rem; color:var(--accent); font-weight:700;">5. HAIR TONE MATRIX</span>
+          <h2 class="card-title">Hair Shades Matched to Your h* Undertone &amp; &Delta;L* Contrast</h2>
+          <p class="card-sub">Click any hair shade to preview it directly on the avatar above.</p>
+        </div>
+        <button id="resetHairBtn" type="button" class="btn-sm">Reset to Sampled Hair</button>
+      </div>
+
+      <div id="hairGrid" class="hair-grid"></div>
+    </section>
+
+  </main>
+
+  <div id="toastArea"></div>
+
+  <script>
+    /**
+     * ============================================================================
+     * CIELAB & MATSUDA PERCEPTUAL COLOR HARMONY ENGINE
+     * Zero external dependencies — Pure sRGB <-> CIELAB D65, Matsuda Sectors,
+     * Bidirectional 3-Slot Outfit Shortlisting & Jewelry Metal Scoring.
+     * ============================================================================
+     */
+
+    const state = {
+      activeStep: 'eye',
+      rawSamples: {
+        white: { r: 244, g: 244, b: 242, hasPin: false },
+        eye:   { r: 41,  g: 29,  b: 22,  hasPin: false },
+        skin:  { r: 186, g: 137, b: 99,  hasPin: false },
+        hair:  { r: 26,  g: 23,  b: 21,  hasPin: false }
+      },
+      wbTempB: 0,
+      wbTintA: 0,
+      showingRawHold: false,
+
+      profile: null,
+
+      templateType: 'Y', // 'Y' | 'V' | 'I' | 'X'
+      wheelLSlice: 'deep', // 'deep' | 'mid' | 'light'
+      dimOutOfHarmony: true,
+      sectors: [],
+
+      // 3-Piece Outfit Builder State ('jacket' | 'tee' | 'pants')
+      activeOutfitSlot: 'jacket',
+      outfit: {
+        jacket: { h: 92,  s: 33, l: 24, name: 'Olive Overshirt',  locked: false },
+        tee:    { h: 38,  s: 34, l: 87, name: 'Warm Ecru Tee',    locked: false },
+        pants:  { h: 21,  s: 31, l: 17, name: 'Espresso Chinos',  locked: false }
+      },
+
+      selectedMetal: 'gold', // 'gold' | 'champagne' | 'silver' | 'gunmetal'
+      tanFadeL: 0,
+      previewHairHex: null,
+      isDraggingWheel: false
+    };
+
+    const rawCanvas = document.createElement('canvas');
+    const rawCtx = rawCanvas.getContext('2d', { willReadFrequently: true });
+
+    const photoCanvas = document.getElementById('photoCanvas');
+    const photoCtx = photoCanvas.getContext('2d', { willReadFrequently: true });
+
+    const loupeCanvas = document.getElementById('loupeCanvas');
+    const loupeCtx = loupeCanvas.getContext('2d');
+
+    const harmonyWheel = document.getElementById('harmonyWheel');
+    const wheelCtx = harmonyWheel.getContext('2d');
+
+    // --- 1. Exact Colorimetric Conversions ---
+    function clamp255(v) {
+      return v < 0 ? 0 : v > 255 ? 255 : Math.round(v);
+    }
+
+    function rgbToHex(r, g, b) {
+      return '#' + [r, g, b].map(v => clamp255(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    function hexToRgb(hex) {
+      hex = (hex || '').replace('#', '').trim();
+      if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');
+      if (!/^[0-9A-Fa-f]{6}$/.test(hex)) return null;
+      return {
+        r: parseInt(hex.slice(0, 2), 16),
+        g: parseInt(hex.slice(2, 4), 16),
+        b: parseInt(hex.slice(4, 6), 16)
+      };
+    }
+
+    function rgbToLab(r, g, b) {
+      let sr = r / 255, sg = g / 255, sb = b / 255;
+      sr = sr > 0.04045 ? Math.pow((sr + 0.055) / 1.055, 2.4) : sr / 12.92;
+      sg = sg > 0.04045 ? Math.pow((sg + 0.055) / 1.055, 2.4) : sg / 12.92;
+      sb = sb > 0.04045 ? Math.pow((sb + 0.055) / 1.055, 2.4) : sb / 12.92;
+
+      let x = (sr * 0.4124564 + sg * 0.3575761 + sb * 0.1804375) / 0.95047;
+      let y = (sr * 0.2126729 + sg * 0.7151522 + sb * 0.0721750) / 1.00000;
+      let z = (sr * 0.0193339 + sg * 0.1191920 + sb * 0.9503041) / 1.08883;
+
+      const f = t => t > 0.008856 ? Math.cbrt(t) : (7.787 * t) + (16 / 116);
+      const fx = f(x), fy = f(y), fz = f(z);
+
+      return {
+        L: (116 * fy) - 16,
+        a: 500 * (fx - fy),
+        b: 200 * (fy - fz)
+      };
+    }
+
+    function labToRgb(L, a, b) {
+      let y = (L + 16) / 116;
+      let x = a / 500 + y;
+      let z = y - b / 200;
+
+      const invF = t => {
+        const t3 = t * t * t;
+        return t3 > 0.008856 ? t3 : (t - 16 / 116) / 7.787;
+      };
+
+      x = 0.95047 * invF(x);
+      y = 1.00000 * invF(y);
+      z = 1.08883 * invF(z);
+
+      let sr =  3.2404542 * x - 1.5371385 * y - 0.4985314 * z;
+      let sg = -0.9692660 * x + 1.8760108 * y + 0.0415560 * z;
+      let sb =  0.0556434 * x - 0.2040259 * y + 1.0572252 * z;
+
+      const gamma = c => c > 0.0031308 ? 1.055 * Math.pow(c, 1 / 2.4) - 0.055 : 12.92 * c;
+      return {
+        r: clamp255(gamma(sr) * 255),
+        g: clamp255(gamma(sg) * 255),
+        b: clamp255(gamma(sb) * 255)
+      };
+    }
+
+    function hslToRgb(h, s, l) {
+      h = ((h % 360) + 360) % 360;
+      s /= 100;
+      l /= 100;
+      const k = n => (n + h / 30) % 12;
+      const a = s * Math.min(l, 1 - l);
+      const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+      return [Math.round(255 * f(0)), Math.round(255 * f(8)), Math.round(255 * f(4))];
+    }
+
+    function hslToHex(h, s, l) {
+      const [r, g, b] = hslToRgb(h, s, l);
+      return rgbToHex(r, g, b);
+    }
+
+    function hexToHsl(hex) {
+      const rgb = hexToRgb(hex);
+      if (!rgb) return { h: 0, s: 0, l: 50 };
+      const r = rgb.r / 255, g = rgb.g / 255, b = rgb.b / 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+          case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+          case g: h = (b - r) / d + 2; break;
+          case b: h = (r - g) / d + 4; break;
+        }
+        h *= 60;
+      }
+      return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) };
+    }
+
+    function hslToLab(h, s, l) {
+      const [r, g, b] = hslToRgb(h, s, l);
+      const lab = rgbToLab(r, g, b);
+      const chroma = Math.sqrt(lab.a * lab.a + lab.b * lab.b);
+      const labHue = Math.atan2(lab.b, lab.a) * (180 / Math.PI);
+      return { ...lab, chroma, labHue, hex: rgbToHex(r, g, b) };
+    }
+
+    function applyWhiteBalanceToRgb(r, g, b) {
+      if (state.wbTempB === 0 && state.wbTintA === 0) {
+        return { r, g, b, hex: rgbToHex(r, g, b) };
+      }
+      const lab = rgbToLab(r, g, b);
+      const cal = labToRgb(lab.L, lab.a + state.wbTintA, lab.b + state.wbTempB);
+      return { r: cal.r, g: cal.g, b: cal.b, hex: rgbToHex(cal.r, cal.g, cal.b) };
+    }
+
+    // --- 2. Live Visual White-Balance Photo Filter ---
+    function renderFilteredPhotoCanvas() {
+      const w = rawCanvas.width;
+      const h = rawCanvas.height;
+      if (!w || !h) return;
+
+      photoCanvas.width = w;
+      photoCanvas.height = h;
+
+      const rawImg = rawCtx.getImageData(0, 0, w, h);
+      if (state.showingRawHold || (state.wbTempB === 0 && state.wbTintA === 0)) {
+        photoCtx.putImageData(rawImg, 0, 0);
+        updateFilterOverlayBadge();
+        return;
+      }
+
+      const src = rawImg.data;
+      const outImg = photoCtx.createImageData(w, h);
+      const dst = outImg.data;
+
+      const tempFactor = state.wbTempB / 30;
+      const tintFactor = state.wbTintA / 20;
+
+      const rGain = 1 + tempFactor * 0.14 + tintFactor * 0.12;
+      const gGain = 1 + tempFactor * 0.03 - tintFactor * 0.10;
+      const bGain = 1 - tempFactor * 0.22 + tintFactor * 0.04;
+
+      for (let i = 0; i < src.length; i += 4) {
+        dst[i]     = clamp255(src[i]     * rGain);
+        dst[i + 1] = clamp255(src[i + 1] * gGain);
+        dst[i + 2] = clamp255(src[i + 2] * bGain);
+        dst[i + 3] = src[i + 3];
+      }
+
+      photoCtx.putImageData(outImg, 0, 0);
+      updateFilterOverlayBadge();
+    }
+
+    function updateFilterOverlayBadge() {
+      const badge = document.getElementById('filterOverlayBadge');
+      if (state.showingRawHold) {
+        badge.textContent = 'HOLDING: Raw Unfiltered Photo';
+        badge.style.color = '#fbbf24';
+      } else if (state.wbTempB === 0 && state.wbTintA === 0) {
+        badge.textContent = 'Live WB Filter: Neutral (0 b*, 0 a*)';
+        badge.style.color = '#9ca3af';
+      } else {
+        const bStr = `${state.wbTempB > 0 ? '+' : ''}${state.wbTempB} b*`;
+        const aStr = `${state.wbTintA > 0 ? '+' : ''}${state.wbTintA} a*`;
+        badge.textContent = `Live WB Filter: ${bStr}, ${aStr}`;
+        badge.style.color = '#34d399';
+      }
+    }
+
+    // --- 3. Built-In Portrait & Image Loader ---
+    function loadDefaultDemoPortrait() {
+      const w = 500, h = 400;
+      rawCanvas.width = w;
+      rawCanvas.height = h;
+
+      rawCtx.fillStyle = '#222630';
+      rawCtx.fillRect(0, 0, w, h);
+
+      // White Reference Card
+      rawCtx.fillStyle = '#F4F4F2';
+      rawCtx.fillRect(26, 32, 70, 96);
+      rawCtx.fillStyle = '#6B7280';
+      rawCtx.font = 'bold 10px sans-serif';
+      rawCtx.fillText('WHITE REF', 34, 118);
+
+      // Jacket
+      rawCtx.fillStyle = '#1B1E24';
+      rawCtx.beginPath();
+      rawCtx.moveTo(90, 400);
+      rawCtx.quadraticCurveTo(130, 310, 200, 300);
+      rawCtx.lineTo(300, 300);
+      rawCtx.quadraticCurveTo(370, 310, 410, 400);
+      rawCtx.fill();
+
+      // Neck & Face
+      rawCtx.fillStyle = '#AE7E58';
+      rawCtx.fillRect(214, 240, 72, 74);
+
+      rawCtx.fillStyle = '#171513';
+      rawCtx.beginPath();
+      rawCtx.ellipse(250, 158, 92, 106, 0, 0, Math.PI * 2);
+      rawCtx.fill();
+
+      const faceGrad = rawCtx.createRadialGradient(245, 168, 20, 250, 178, 90);
+      faceGrad.addColorStop(0, '#C4936C');
+      faceGrad.addColorStop(1, '#B4825B');
+      rawCtx.fillStyle = faceGrad;
+      rawCtx.beginPath();
+      rawCtx.ellipse(250, 178, 70, 88, 0, 0, Math.PI * 2);
+      rawCtx.fill();
+
+      // Hair Front
+      rawCtx.fillStyle = '#1A1715';
+      rawCtx.beginPath();
+      rawCtx.moveTo(176, 158);
+      rawCtx.quadraticCurveTo(180, 70, 250, 84);
+      rawCtx.quadraticCurveTo(320, 70, 324, 158);
+      rawCtx.quadraticCurveTo(305, 108, 250, 110);
+      rawCtx.quadraticCurveTo(195, 108, 176, 158);
+      rawCtx.fill();
+
+      // Brows & Eyes
+      rawCtx.strokeStyle = '#1A1715';
+      rawCtx.lineWidth = 4.5;
+      rawCtx.lineCap = 'round';
+      rawCtx.beginPath();
+      rawCtx.moveTo(205, 152);
+      rawCtx.quadraticCurveTo(220, 146, 235, 152);
+      rawCtx.moveTo(265, 152);
+      rawCtx.quadraticCurveTo(280, 146, 295, 152);
+      rawCtx.stroke();
+
+      [220, 280].forEach(ex => {
+        rawCtx.fillStyle = '#F8FAFC';
+        rawCtx.beginPath();
+        rawCtx.ellipse(ex, 168, 13, 7.5, 0, 0, Math.PI * 2);
+        rawCtx.fill();
+
+        rawCtx.fillStyle = '#291D16';
+        rawCtx.beginPath();
+        rawCtx.arc(ex, 168, 7, 0, Math.PI * 2);
+        rawCtx.fill();
+
+        rawCtx.fillStyle = '#FFFFFF';
+        rawCtx.beginPath();
+        rawCtx.arc(ex - 2.2, 165.5, 1.6, 0, Math.PI * 2);
+        rawCtx.fill();
+      });
+
+      // Nose & Mouth
+      rawCtx.strokeStyle = 'rgba(105, 64, 42, 0.45)';
+      rawCtx.lineWidth = 2.2;
+      rawCtx.beginPath();
+      rawCtx.moveTo(250, 168);
+      rawCtx.lineTo(246, 198);
+      rawCtx.lineTo(254, 200);
+      rawCtx.stroke();
+
+      rawCtx.fillStyle = '#B86B64';
+      rawCtx.beginPath();
+      rawCtx.ellipse(250, 222, 20, 7, 0, 0, Math.PI * 2);
+      rawCtx.fill();
+
+      ['pinWhite', 'pinEye', 'pinSkin', 'pinHair'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      state.rawSamples = {
+        white: { r: 244, g: 244, b: 242, hasPin: false },
+        eye:   { r: 41,  g: 29,  b: 22,  hasPin: false },
+        skin:  { r: 186, g: 137, b: 99,  hasPin: false },
+        hair:  { r: 26,  g: 23,  b: 21,  hasPin: false }
+      };
+      state.wbTempB = 0;
+      state.wbTintA = 0;
+      state.previewHairHex = null;
+      syncWbSlidersUI();
+      renderFilteredPhotoCanvas();
+      setActiveStep('eye');
+      computeColorimetricProfile();
+    }
+
+    function loadImageElementToCanvas(img) {
+      const maxW = 740, maxH = 520;
+      const scale = Math.min(1, maxW / img.width, maxH / img.height);
+      const w = Math.round(img.width * scale);
+      const h = Math.round(img.height * scale);
+
+      rawCanvas.width = w;
+      rawCanvas.height = h;
+      rawCtx.drawImage(img, 0, 0, w, h);
+
+      ['pinWhite', 'pinEye', 'pinSkin', 'pinHair'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      state.previewHairHex = null;
+      renderFilteredPhotoCanvas();
+      setActiveStep('white');
+      showToast('Photo loaded! Step 0: tap white background/shirt, or tap Step 1: Eye.');
+    }
+
+    function handleImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => loadImageElementToCanvas(img);
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // --- 4. Guided 4-Step Eyedropper ---
+    const STEP_META = {
+      white: { num: '0', text: '<strong>Step 0 (White Ref):</strong> Tap white paper, shirt, or background to neutralize lighting cast.' },
+      eye:   { num: '1', text: '<strong>Step 1 (Eye Iris):</strong> Tap the colored ring of your iris (avoid white catchlights).' },
+      skin:  { num: '2', text: '<strong>Step 2 (Jaw / Neck):</strong> Sample the side of your jaw or neck (avoids nose redness).' },
+      hair:  { num: '3', text: '<strong>Step 3 (Hair Root):</strong> Sample the mid-tone of your natural hair.' }
+    };
+
+    function setActiveStep(step) {
+      state.activeStep = step;
+      document.querySelectorAll('.step-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.step === step);
+      });
+      const meta = STEP_META[step];
+      document.getElementById('stepBadgeNum').textContent = meta.num;
+      document.getElementById('stepInstructionText').innerHTML = meta.text;
+    }
+
+    function sample5x5FromCanvas(ctx, width, height, cx, cy) {
+      const sx = Math.max(0, Math.min(width - 5, Math.round(cx) - 2));
+      const sy = Math.max(0, Math.min(height - 5, Math.round(cy) - 2));
+      const data = ctx.getImageData(sx, sy, 5, 5).data;
+      let r = 0, g = 0, b = 0, n = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        r += data[i]; g += data[i + 1]; b += data[i + 2]; n++;
+      }
+      r = Math.round(r / n); g = Math.round(g / n); b = Math.round(b / n);
+      return { r, g, b, hex: rgbToHex(r, g, b) };
+    }
+
+    function updateLoupe(e) {
+      const rect = photoCanvas.getBoundingClientRect();
+      const wrapRect = document.getElementById('photoViewport').getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+      const cx = (clientX - rect.left) * (photoCanvas.width / rect.width);
+      const cy = (clientY - rect.top) * (photoCanvas.height / rect.height);
+
+      if (cx < 0 || cy < 0 || cx >= photoCanvas.width || cy >= photoCanvas.height) {
+        document.getElementById('loupeBox').classList.add('hidden');
+        return;
+      }
+
+      const loupe = document.getElementById('loupeBox');
+      loupe.classList.remove('hidden');
+      loupe.style.left = `${Math.max(8, Math.min(wrapRect.width - 86, clientX - wrapRect.left - 39))}px`;
+      loupe.style.top = `${Math.max(8, clientY - wrapRect.top - 98)}px`;
+
+      loupeCtx.imageSmoothingEnabled = false;
+      loupeCtx.clearRect(0, 0, 78, 78);
+      loupeCtx.drawImage(photoCanvas, Math.max(0, cx - 10), Math.max(0, cy - 10), 20, 20, 0, 0, 78, 78);
+
+      const cal = sample5x5FromCanvas(photoCtx, photoCanvas.width, photoCanvas.height, cx, cy);
+      document.getElementById('loupeReadout').textContent = cal.hex;
+    }
+
+    function handlePhotoSampleClick(e) {
+      const rect = photoCanvas.getBoundingClientRect();
+      const wrapRect = document.getElementById('photoViewport').getBoundingClientRect();
+      const clientX = e.changedTouches ? e.changedTouches[0].clientX : e.clientX;
+      const clientY = e.changedTouches ? e.changedTouches[0].clientY : e.clientY;
+
+      const cx = (clientX - rect.left) * (photoCanvas.width / rect.width);
+      const cy = (clientY - rect.top) * (photoCanvas.height / rect.height);
+      if (cx < 0 || cy < 0 || cx >= photoCanvas.width || cy >= photoCanvas.height) return;
+
+      const rawSample = sample5x5FromCanvas(rawCtx, rawCanvas.width, rawCanvas.height, cx, cy);
+      const step = state.activeStep;
+      state.rawSamples[step] = { ...rawSample, hasPin: true };
+
+      const pinMap = { white: 'pinWhite', eye: 'pinEye', skin: 'pinSkin', hair: 'pinHair' };
+      const pin = document.getElementById(pinMap[step]);
+      pin.style.left = `${clientX - wrapRect.left}px`;
+      pin.style.top = `${clientY - wrapRect.top}px`;
+      pin.classList.remove('hidden');
+
+      if (step === 'white') {
+        const refLab = rgbToLab(rawSample.r, rawSample.g, rawSample.b);
+        state.wbTempB = Math.max(-30, Math.min(30, Math.round(-refLab.b)));
+        state.wbTintA = Math.max(-20, Math.min(20, Math.round(-refLab.a)));
+        syncWbSlidersUI();
+        renderFilteredPhotoCanvas();
+        computeColorimetricProfile();
+        setActiveStep('eye');
+        showToast('White reference calibrated! Next: tap Eye Iris.');
+        return;
+      }
+
+      computeColorimetricProfile();
+      if (step === 'eye') {
+        setActiveStep('skin');
+        showToast('Eye Iris sampled. Next: tap Jaw/Neck Skin.');
+      } else if (step === 'skin') {
+        setActiveStep('hair');
+        showToast('Skin sampled. Next: tap Hair Root.');
+      } else {
+        showToast('All 3 features sampled! Outfit shortlister & jewelry updated.');
+      }
+    }
+
+    function syncWbSlidersUI() {
+      document.getElementById('wbTempSlider').value = state.wbTempB;
+      document.getElementById('wbTintSlider').value = state.wbTintA;
+      document.getElementById('wbTempValue').textContent = `${state.wbTempB > 0 ? '+' : ''}${state.wbTempB} b*`;
+      document.getElementById('wbTintValue').textContent = `${state.wbTintA > 0 ? '+' : ''}${state.wbTintA} a*`;
+    }
+
+    // --- 5. Continuous CIELAB Colorimetry Engine ---
+    function getCalibratedSamples() {
+      return {
+        white: applyWhiteBalanceToRgb(state.rawSamples.white.r, state.rawSamples.white.g, state.rawSamples.white.b),
+        eye:   applyWhiteBalanceToRgb(state.rawSamples.eye.r,   state.rawSamples.eye.g,   state.rawSamples.eye.b),
+        skin:  applyWhiteBalanceToRgb(state.rawSamples.skin.r,  state.rawSamples.skin.g,  state.rawSamples.skin.b),
+        hair:  applyWhiteBalanceToRgb(state.rawSamples.hair.r,  state.rawSamples.hair.g,  state.rawSamples.hair.b)
+      };
+    }
+
+    function computeColorimetricProfile() {
+      const cal = getCalibratedSamples();
+
+      document.getElementById('dotWhite').style.backgroundColor = cal.white.hex;
+      document.getElementById('labelWhite').textContent = state.rawSamples.white.hasPin ? cal.white.hex : 'Auto-Zero Cast';
+
+      document.getElementById('dotEye').style.backgroundColor = cal.eye.hex;
+      document.getElementById('labelEye').textContent = cal.eye.hex;
+      document.getElementById('manualEyePicker').value = cal.eye.hex;
+      document.getElementById('manualEyeHex').value = cal.eye.hex;
+
+      document.getElementById('dotSkin').style.backgroundColor = cal.skin.hex;
+      document.getElementById('labelSkin').textContent = cal.skin.hex;
+      document.getElementById('manualSkinPicker').value = cal.skin.hex;
+      document.getElementById('manualSkinHex').value = cal.skin.hex;
+
+      document.getElementById('dotHair').style.backgroundColor = cal.hair.hex;
+      document.getElementById('labelHair').textContent = cal.hair.hex;
+      document.getElementById('manualHairPicker').value = cal.hair.hex;
+      document.getElementById('manualHairHex').value = cal.hair.hex;
+
+      const skinLab = rgbToLab(cal.skin.r, cal.skin.g, cal.skin.b);
+      const eyeLab  = rgbToLab(cal.eye.r,  cal.eye.g,  cal.eye.b);
+      const hairLab = rgbToLab(cal.hair.r, cal.hair.g, cal.hair.b);
+
+      const effectiveB = Math.abs(skinLab.b) < 0.5 ? 0.5 : skinLab.b;
+      const itaDeg = Math.atan((skinLab.L - 50) / effectiveB) * (180 / Math.PI);
+
+      let itaCategory = 'Intermediate Tan / Olive (10° to 28°)';
+      if (itaDeg > 55) itaCategory = 'Very Light Melanin Depth (> 55°)';
+      else if (itaDeg > 41) itaCategory = 'Light Melanin Depth (41° to 55°)';
+      else if (itaDeg > 28) itaCategory = 'Intermediate Light (28° to 41°)';
+      else if (itaDeg > 10) itaCategory = 'Intermediate Tan / Olive (10° to 28°)';
+      else if (itaDeg > -30) itaCategory = 'Rich / Deep Melanin (-30° to 10°)';
+      else itaCategory = 'Very Deep Melanin (≤ -30°)';
+
+      const hueAngle = Math.atan2(skinLab.b, skinLab.a) * (180 / Math.PI);
+      let undertoneDesc = 'Golden-Olive Axis (High b*, Moderate a*)';
+      if (hueAngle < 47 || skinLab.b < 14) undertoneDesc = 'Rose / Cool-Leaning (Low b*/a*)';
+      else if (hueAngle < 56.5) undertoneDesc = 'Balanced Neutral-Warm (a* ≈ b*)';
+      else if (skinLab.a <= 15.5) undertoneDesc = 'Golden-Olive Axis (High b*, Moderate a*)';
+      else undertoneDesc = 'Rich Golden-Carotene Warmth (High a* & b*)';
+
+      const skinChroma = Math.sqrt(skinLab.a * skinLab.a + skinLab.b * skinLab.b);
+      const chromaDesc = skinChroma < 20 ? 'Low / Muted Neutral' : skinChroma < 30 ? 'Moderate / Balanced' : 'Vivid / High Carotene';
+
+      const deltaL = Math.max(skinLab.L, eyeLab.L, hairLab.L) - Math.min(skinLab.L, eyeLab.L, hairLab.L);
+      const contrastDesc = deltaL >= 42 ? 'High Luminance Spread' : deltaL >= 26 ? 'Medium Luminance Spread' : 'Low / Soft Spread';
+
+      const minGarmentL = deltaL >= 42 ? 12 : 22;
+      const maxGarmentL = deltaL >= 42 ? 62 : 76;
+      const minGarmentC = Math.max(8, Math.round(skinChroma * 0.4));
+      const maxGarmentC = Math.min(62, Math.round(skinChroma + 24));
+      const anchorHueHSL = Math.round(Math.max(16, Math.min(44, (hueAngle - 35) * 0.85 + 20)));
+
+      state.profile = {
+        cal, skinLab, eyeLab, hairLab,
+        itaDeg, itaCategory, hueAngle, undertoneDesc,
+        skinChroma, chromaDesc, deltaL, contrastDesc,
+        minGarmentL, maxGarmentL, minGarmentC, maxGarmentC, anchorHueHSL
+      };
+
+      updateMetricsUI();
+      rebuildMatsudaSectors();
+      renderHarmonyWheel();
+      renderOutfitBuilder();
+      renderJewelryMetals();
+      updateMannequinAndEvaluation();
+      renderHairMatrix();
+    }
+
+    function updateMetricsUI() {
+      const p = state.profile;
+      document.getElementById('headerVectorSummary').textContent =
+        `ITA ${p.itaDeg.toFixed(1)}° • h* ${p.hueAngle.toFixed(1)}° • C* ${p.skinChroma.toFixed(1)}`;
+      document.getElementById('itaValueBadge').textContent = `${p.itaDeg.toFixed(1)}°`;
+      document.getElementById('itaCategoryText').textContent = p.itaCategory;
+      document.getElementById('itaMarker').style.left = `${Math.max(4, Math.min(96, ((p.itaDeg + 35) / 100) * 100))}%`;
+
+      document.getElementById('hueAngleBadge').textContent = `${p.hueAngle.toFixed(1)}°`;
+      document.getElementById('undertoneVectorText').textContent = p.undertoneDesc;
+      document.getElementById('hueAngleMarker').style.left = `${Math.max(4, Math.min(96, ((p.hueAngle - 35) / 35) * 100))}%`;
+
+      document.getElementById('skinChromaText').textContent = p.skinChroma.toFixed(1);
+      document.getElementById('skinChromaDesc').textContent = p.chromaDesc;
+      document.getElementById('contrastDeltaText').textContent = `${p.deltaL.toFixed(1)} L*`;
+      document.getElementById('contrastDesc').textContent = p.contrastDesc;
+      document.getElementById('wheelSkinHueLabel').textContent = `${p.hueAngle.toFixed(1)}°`;
+
+      document.getElementById('targetEnvelopeText').innerHTML =
+        `Keep garment Lightness <span class="mono">L* ${p.minGarmentL}–${p.maxGarmentL}</span> and Chroma <span class="mono">C* ${p.minGarmentC}–${p.maxGarmentC}</span>.`;
+      document.getElementById('avoidEnvelopeText').innerHTML =
+        `Avoid <span class="mono">C* &gt; ${p.maxGarmentC + 10}</span> neons (jawline color bleed) and <span class="mono">h* 82&deg;–102&deg;</span> sallow yellow-greens.`;
+    }
+
+    // --- 6. Matsuda Sectors & Wheel ---
+    const TEMPLATE_GUIDES = {
+      Y: {
+        title: 'Y-Type: Split-Complementary (2 Warm Wings + 1 Cool Slice)',
+        vibe: 'Balanced & Versatile',
+        howToWear: 'Pair Jacket + Pants from the warm wings (e.g., olive jacket + cream/brown pants) and use the opposite cool slice for your Inner Tee (deep navy) — or vice versa.'
+      },
+      V: {
+        title: 'V-Type: Analogous (1 Wide Warm/Olive Slice)',
+        vibe: 'Chill & Effortless',
+        howToWear: 'Build Jacket, Inner Tee, and Pants from the same warm earthy arc using dark/light contrast (e.g., dark olive jacket + warm ecru tee + chocolate pants).'
+      },
+      I: {
+        title: 'I-Type: Complementary (Warm Slice vs. Cool Opposite Slice)',
+        vibe: 'Sharp & Clean',
+        howToWear: 'Pick your Jacket or Inner Tee from one slice and your Pants from the opposite slice (e.g., deep teal jacket + ecru tee + warm brown pants).'
+      },
+      X: {
+        title: 'X-Type: Double-Complementary (Wide Warm + Wide Cool)',
+        vibe: 'Maximum Shopping Range',
+        howToWear: 'Mix and match across warm earths and cool navies/burgundies while keeping warm neutrals (ecru, espresso, charcoal) as glue.'
+      }
+    };
+
+    function wrapHue(h) {
+      return ((Math.round(h) % 360) + 360) % 360;
+    }
+
+    function angularDistance(a, b) {
+      const d = Math.abs(wrapHue(a) - wrapHue(b));
+      return d > 180 ? 360 - d : d;
+    }
+
+    function rebuildMatsudaSectors() {
+      const g = TEMPLATE_GUIDES[state.templateType] || TEMPLATE_GUIDES.Y;
+      document.getElementById('tplGuideTitle').textContent = g.title;
+      document.getElementById('tplGuideVibe').textContent = g.vibe;
+      document.getElementById('tplGuideHowToWear').textContent = g.howToWear;
+
+      const base = state.profile.anchorHueHSL;
+      const prevMap = {};
+      state.sectors.forEach(s => { prevMap[s.id] = s.active; });
+
+      let defs = [];
+      if (state.templateType === 'Y') {
+        defs = [
+          { id: 'sec1', label: 'Warm Wing 1: Terracotta / Rust', center: wrapHue(base - 14), halfWidth: 24, dot: '#A44225' },
+          { id: 'sec2', label: 'Warm Wing 2: Olive / Moss', center: wrapHue(base + 62), halfWidth: 30, dot: '#4A5D23' },
+          { id: 'sec3', label: 'Opposite Slice: Deep Petrol / Navy', center: wrapHue(base + 180), halfWidth: 16, dot: '#164254' }
+        ];
+      } else if (state.templateType === 'V') {
+        defs = [
+          { id: 'sec1', label: 'Wide Slice: Warm Earth & Olive', center: wrapHue(base + 24), halfWidth: 47, dot: '#4A5D23' }
+        ];
+      } else if (state.templateType === 'I') {
+        defs = [
+          { id: 'sec1', label: 'Warm Slice: Rust / Umber', center: wrapHue(base), halfWidth: 14, dot: '#9A3B1E' },
+          { id: 'sec2', label: 'Opposite Slice: Deep Navy / Slate', center: wrapHue(base + 180), halfWidth: 14, dot: '#1A365D' }
+        ];
+      } else {
+        defs = [
+          { id: 'sec1', label: 'Warm Wing 1: Terracotta / Burgundy', center: wrapHue(base - 18), halfWidth: 24, dot: '#8F2D22' },
+          { id: 'sec2', label: 'Warm Wing 2: Olive / Forest', center: wrapHue(base + 62), halfWidth: 28, dot: '#3E5727' },
+          { id: 'sec3', label: 'Opposite Sector: Teal / Navy / Plum', center: wrapHue(base + 188), halfWidth: 47, dot: '#164254' }
+        ];
+      }
+
+      state.sectors = defs.map(d => ({
+        ...d,
+        active: prevMap[d.id] !== undefined ? prevMap[d.id] : true
+      }));
+
+      const pillsBox = document.getElementById('sectorPillsContainer');
+      pillsBox.innerHTML = '';
+      state.sectors.forEach(sec => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `sector-pill ${sec.active ? '' : 'off'}`;
+        btn.innerHTML = `<span class="swatch-dot" style="width:10px;height:10px;background:${sec.dot}"></span><span>${sec.label}</span>`;
+        btn.addEventListener('click', () => {
+          sec.active = !sec.active;
+          rebuildMatsudaSectors();
+          renderHarmonyWheel();
+          renderOutfitBuilder();
+        });
+        pillsBox.appendChild(btn);
+      });
+    }
+
+    function evaluateColorHarmony(h, s, l) {
+      const p = state.profile;
+      const lab = hslToLab(h, s, l);
+
+      if (lab.chroma < 14) {
+        if (lab.L > 86 && lab.b < 3 && p.hueAngle > 53) {
+          return { ok: false, sectorId: 'neutral' };
+        }
+        return { ok: true, sectorId: 'neutral' };
+      }
+
+      if (p.hueAngle >= 54 && lab.labHue >= 82 && lab.labHue <= 102 && lab.chroma > 24) {
+        return { ok: false, sectorId: null };
+      }
+      if (lab.chroma > p.maxGarmentC + 10) return { ok: false, sectorId: null };
+      if (lab.L > p.maxGarmentL + 14) return { ok: false, sectorId: null };
+
+      for (const sec of state.sectors) {
+        if (angularDistance(h, sec.center) <= sec.halfWidth) {
+          return { ok: sec.active, sectorId: sec.id };
+        }
+      }
+      return { ok: false, sectorId: null };
+    }
+
+    function renderHarmonyWheel() {
+      const size = Math.floor(harmonyWheel.parentElement.clientWidth);
+      if (size <= 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      harmonyWheel.width = size * dpr;
+      harmonyWheel.height = size * dpr;
+
+      const w = harmonyWheel.width, hgt = harmonyWheel.height;
+      const cx = w / 2, cy = hgt / 2, radius = w / 2;
+      const img = wheelCtx.createImageData(w, hgt);
+      const data = img.data;
+
+      for (let y = 0; y < hgt; y++) {
+        for (let x = 0; x < w; x++) {
+          const dx = x - cx, dy = y - cy;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const idx = (y * w + x) * 4;
+
+          if (dist > radius) { data[idx + 3] = 0; continue; }
+
+          let angle = Math.atan2(dy, dx) * (180 / Math.PI);
+          if (angle < 0) angle += 360;
+          const rNorm = dist / radius;
+
+          let s, l;
+          if (state.wheelLSlice === 'deep') {
+            s = Math.round(10 + rNorm * 78);
+            l = Math.round(88 - rNorm * 66);
+          } else if (state.wheelLSlice === 'mid') {
+            s = Math.round(12 + rNorm * 82);
+            l = Math.round(58 - rNorm * 20);
+          } else {
+            s = Math.round(8 + rNorm * 72);
+            l = Math.round(92 - rNorm * 24);
+          }
+
+          let [r, g, b] = hslToRgb(angle, s, l);
+          if (state.dimOutOfHarmony) {
+            const check = evaluateColorHarmony(angle, s, l);
+            if (!check.ok) {
+              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+              r = Math.round(lum * 0.2 + 21);
+              g = Math.round(lum * 0.2 + 25);
+              b = Math.round(lum * 0.2 + 34);
+            }
+          }
+
+          const alpha = dist > radius - 1.5 ? Math.max(0, (radius - dist) / 1.5) * 255 : 255;
+          data[idx] = r; data[idx + 1] = g; data[idx + 2] = b; data[idx + 3] = alpha;
+        }
+      }
+
+      wheelCtx.putImageData(img, 0, 0);
+      updateWheelMarker();
+    }
+
+    function updateWheelMarker() {
+      const marker = document.getElementById('wheelMarker');
+      const cur = state.outfit[state.activeOutfitSlot];
+      const rad = (cur.h * Math.PI) / 180;
+      let rNorm = 0.5;
+      if (state.wheelLSlice === 'deep') rNorm = Math.min(0.95, Math.max(0.06, (88 - cur.l) / 66));
+      else if (state.wheelLSlice === 'mid') rNorm = Math.min(0.95, Math.max(0.06, (cur.s - 12) / 82));
+      else rNorm = Math.min(0.95, Math.max(0.06, (92 - cur.l) / 24));
+
+      marker.style.left = `${50 + Math.cos(rad) * (rNorm * 50)}%`;
+      marker.style.top = `${50 + Math.sin(rad) * (rNorm * 50)}%`;
+      marker.style.backgroundColor = hslToHex(cur.h, cur.s, cur.l);
+    }
+
+    function handleWheelPointer(e) {
+      const rect = harmonyWheel.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const dx = (clientX - rect.left) - rect.width / 2;
+      const dy = (clientY - rect.top) - rect.height / 2;
+      const rNorm = Math.min(1, Math.sqrt(dx * dx + dy * dy) / (rect.width / 2));
+
+      let angle = Math.atan2(dy, dx) * (180 / Math.PI);
+      if (angle < 0) angle += 360;
+      const h = Math.round(angle);
+
+      let s, l;
+      if (state.wheelLSlice === 'deep') {
+        s = Math.round(10 + rNorm * 78);
+        l = Math.round(88 - rNorm * 66);
+      } else if (state.wheelLSlice === 'mid') {
+        s = Math.round(12 + rNorm * 82);
+        l = Math.round(58 - rNorm * 20);
+      } else {
+        s = Math.round(8 + rNorm * 72);
+        l = Math.round(92 - rNorm * 24);
+      }
+
+      assignGarmentToSlot(state.activeOutfitSlot, {
+        h, s, l,
+        name: `Custom (${h}°)`,
+        locked: true
+      });
+    }
+
+    // --- 7. Interactive 3-Slot Outfit Builder & Bidirectional Constraint Shortlister ---
+    function generateCandidatePool() {
+      const pool = [];
+
+      // 1. Add center & rich variants from each active Matsuda sector
+      state.sectors.forEach(sec => {
+        if (!sec.active) return;
+        const baseName = sec.label.split(':')[1] ? sec.label.split(':')[1].split('/')[0].trim() : sec.label;
+        pool.push({
+          h: sec.center, s: 36, l: 23,
+          name: `Deep ${baseName}`,
+          sectorId: sec.id,
+          isNeutral: false
+        });
+        pool.push({
+          h: wrapHue(sec.center + 6), s: 32, l: 38,
+          name: `Mid ${baseName}`,
+          sectorId: sec.id,
+          isNeutral: false
+        });
+      });
+
+      // 2. Always include calibrated wardrobe neutrals (Low-bleed foundations)
+      const neutrals = [
+        { h: 38,  s: 34, l: 87, name: 'Warm Ecru',       sectorId: 'neutral', isNeutral: true },
+        { h: 36,  s: 26, l: 74, name: 'Warm Sand/Khaki', sectorId: 'neutral', isNeutral: true },
+        { h: 21,  s: 31, l: 17, name: 'Espresso Brown',  sectorId: 'neutral', isNeutral: true },
+        { h: 30,  s: 8,  l: 20, name: 'Warm Charcoal',   sectorId: 'neutral', isNeutral: true },
+        { h: 214, s: 42, l: 20, name: 'Deep Navy',       sectorId: 'neutral', isNeutral: true }
+      ];
+
+      return [...pool, ...neutrals];
+    }
+
+    /**
+     * Scores a candidate swatch for `targetSlot` ('jacket' | 'tee' | 'pants')
+     * given any currently LOCKED garments in the other two slots.
+     */
+    function scoreCandidateForSlot(cand, targetSlot) {
+      const candLab = hslToLab(cand.h, cand.s, cand.l);
+      let score = 85;
+      const reasons = [];
+
+      // Rule A: Inner Tee sits right under the chin — penalize high chroma bounce bleed
+      if (targetSlot === 'tee') {
+        if (candLab.chroma <= 22) {
+          score += 12;
+          reasons.push('Zero-bleed chin tone');
+        } else if (candLab.chroma > 42) {
+          score -= 22;
+          reasons.push('Higher chin bounce');
+        }
+      }
+
+      // Check constraints against every OTHER locked slot
+      ['jacket', 'tee', 'pants'].forEach(otherSlot => {
+        if (otherSlot === targetSlot) return;
+        const other = state.outfit[otherSlot];
+        if (!other.locked) return;
+
+        const otherLab = hslToLab(other.h, other.s, other.l);
+        const lumDiff = Math.abs(candLab.L - otherLab.L);
+        const hueDiff = angularDistance(cand.h, other.h);
+
+        // Rule B: Jacket vs. Inner Tee needs clean Lightness Separation (ΔL* >= 18)
+        if ((targetSlot === 'jacket' && otherSlot === 'tee') || (targetSlot === 'tee' && otherSlot === 'jacket')) {
+          if (lumDiff < 16) {
+            score -= 35;
+            reasons.push('Too close in brightness to collar');
+          } else if (lumDiff >= 26) {
+            score += 12;
+            reasons.push('Crisp frame contrast');
+          }
+        }
+
+        // Rule C: Jacket vs. Pants separation (avoid unintentional identical block unless tonal)
+        if ((targetSlot === 'jacket' && otherSlot === 'pants') || (targetSlot === 'pants' && otherSlot === 'jacket')) {
+          if (lumDiff < 12 && hueDiff < 18 && !cand.isNeutral) {
+            score -= 28;
+            reasons.push('Matches jacket too closely');
+          } else if (lumDiff >= 14 || hueDiff >= 35) {
+            score += 8;
+          }
+        }
+
+        // Rule D: 2-Sector Rule — avoid stacking 3 totally different chromatic hues
+        const thirdSlot = ['jacket', 'tee', 'pants'].find(k => k !== targetSlot && k !== otherSlot);
+        const third = state.outfit[thirdSlot];
+        if (third && third.locked && !cand.isNeutral) {
+          const otherIsChromatic = other.s >= 18;
+          const thirdIsChromatic = third.s >= 18;
+          if (otherIsChromatic && thirdIsChromatic) {
+            const distToOther = angularDistance(cand.h, other.h);
+            const distToThird = angularDistance(cand.h, third.h);
+            if (distToOther > 28 && distToThird > 28) {
+              score -= 30;
+              reasons.push('3rd competing hue');
+            }
+          }
+        }
+      });
+
+      score = Math.max(10, Math.min(99, score));
+      return {
+        ...cand,
+        lab: candLab,
+        score,
+        compatible: score >= 62,
+        tag: reasons[0] || (cand.isNeutral ? 'Safe Neutral' : 'Harmonic Match')
+      };
+    }
+
+    function assignGarmentToSlot(slot, garmentObj) {
+      state.outfit[slot] = { ...garmentObj };
+      renderOutfitBuilder();
+      renderHarmonyWheel();
+      updateMannequinAndEvaluation();
+    }
+
+    function autoCompleteUnlockedSlots() {
+      const order = ['jacket', 'tee', 'pants'];
+      order.forEach(slot => {
+        if (state.outfit[slot].locked) return;
+        const pool = generateCandidatePool()
+          .map(c => scoreCandidateForSlot(c, slot))
+          .sort((a, b) => b.score - a.score);
+        if (pool.length > 0) {
+          const best = pool[0];
+          state.outfit[slot] = {
+            h: best.h,
+            s: best.s,
+            l: best.l,
+            name: best.name,
+            locked: false
+          };
+        }
+      });
+      renderOutfitBuilder();
+      renderHarmonyWheel();
+      updateMannequinAndEvaluation();
+      showToast('Auto-completed unlocked slots with highest-harmony matches!');
+    }
+
+    function renderOutfitBuilder() {
+      const slotNames = {
+        jacket: '1. Jacket / Overshirt',
+        tee: '2. Inner Tee (Collar)',
+        pants: '3. Pants / Trousers'
+      };
+
+      // Update the 3 top slot cards
+      ['jacket', 'tee', 'pants'].forEach(slot => {
+        const item = state.outfit[slot];
+        const hex = hslToHex(item.h, item.s, item.l);
+        const lab = hslToLab(item.h, item.s, item.l);
+        const isDarkText = lab.L > 62;
+
+        const card = document.getElementById(`slotCard-${slot}`);
+        card.classList.toggle('active-target', state.activeOutfitSlot === slot);
+        card.classList.toggle('locked', item.locked);
+
+        const preview = document.getElementById(`slotPreview-${slot}`);
+        preview.style.backgroundColor = hex;
+
+        const hexEl = document.getElementById(`slotHex-${slot}`);
+        hexEl.textContent = hex;
+        hexEl.style.color = isDarkText ? '#111827' : '#ffffff';
+
+        const activeBadge = document.getElementById(`slotActiveBadge-${slot}`);
+        activeBadge.classList.toggle('hidden', state.activeOutfitSlot !== slot);
+
+        const lockBtn = card.querySelector('.lock-toggle-btn');
+        lockBtn.textContent = item.locked ? 'Locked' : 'Unlocked';
+        lockBtn.classList.toggle('btn-primary', item.locked);
+
+        document.getElementById(`slotName-${slot}`).textContent = item.name;
+        document.getElementById(`slotMetrics-${slot}`).textContent = `L* ${lab.L.toFixed(0)} • C* ${lab.chroma.toFixed(0)}`;
+      });
+
+      // Update Shortlisted Swatches for currently selected slot
+      const targetSlot = state.activeOutfitSlot;
+      document.getElementById('activeSlotHeading').textContent = slotNames[targetSlot];
+
+      const lockedOthers = ['jacket', 'tee', 'pants']
+        .filter(s => s !== targetSlot && state.outfit[s].locked)
+        .map(s => `${state.outfit[s].name} (${s})`);
+
+      const ruleNote = document.getElementById('shortlistRuleNote');
+      if (lockedOthers.length > 0) {
+        ruleNote.innerHTML = `Filtered to harmonize with locked <strong>${lockedOthers.join(' & ')}</strong> (dimmed swatches clash in brightness or hue).`;
+      } else {
+        ruleNote.textContent = 'Tap any swatch to assign & lock this garment, automatically shortlisting the other two slots.';
+      }
+
+      const grid = document.getElementById('shortlistedSwatchesGrid');
+      grid.innerHTML = '';
+
+      const scoredPool = generateCandidatePool()
+        .map(c => scoreCandidateForSlot(c, targetSlot))
+        .sort((a, b) => b.score - a.score);
+
+      scoredPool.forEach(cand => {
+        const isDarkText = cand.lab.L > 62;
+        const txtColor = isDarkText ? '#111827' : '#ffffff';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `swatch-btn ${cand.compatible ? '' : 'dimmed'}`;
+        btn.style.backgroundColor = cand.lab.hex;
+        btn.innerHTML = `
+          <span class="score-tag mono">${cand.score}%</span>
+          <span class="mono" style="font-size:0.62rem; color:${txtColor}; opacity:0.85;">${cand.lab.hex}</span>
+          <span style="font-size:0.72rem; font-weight:800; color:${txtColor}; line-height:1.15;">${cand.name}</span>
+          <span style="font-size:0.6rem; color:${txtColor}; opacity:0.8;">${cand.tag}</span>
+        `;
+        btn.addEventListener('click', () => {
+          assignGarmentToSlot(targetSlot, {
+            h: cand.h,
+            s: cand.s,
+            l: cand.l,
+            name: cand.name,
+            locked: true
+          });
+
+          // Automatically advance focus to the next unlocked slot for fast outfit building
+          const nextUnlocked = ['jacket', 'tee', 'pants'].find(s => !state.outfit[s].locked);
+          if (nextUnlocked) {
+            state.activeOutfitSlot = nextUnlocked;
+            renderOutfitBuilder();
+            renderHarmonyWheel();
+          }
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    // --- 8. Jewelry / Watch Metal Scoring (Gold vs. Silver vs. Champagne vs. Gunmetal) ---
+    const METALS = [
+      {
+        id: 'gold',
+        name: 'Warm Yellow Gold',
+        sub: '14k–18k Brass / Gold',
+        stops: ['#FDE68A', '#D97706', '#92400E'],
+        evalFn: p => (p.hueAngle >= 54 ? 97 : p.hueAngle >= 48 ? 82 : 58),
+        noteWarm: 'Top pick: echoes golden-olive warmth.',
+        noteCool: 'Can look overly yellow against cool skin.'
+      },
+      {
+        id: 'champagne',
+        name: 'Champagne / Two-Tone',
+        sub: 'Soft Gold + Steel Mix',
+        stops: ['#F3E8D2', '#C5B393', '#78716C'],
+        evalFn: p => (p.hueAngle >= 48 && p.hueAngle <= 64 ? 95 : 86),
+        noteWarm: 'Ideal bridge metal when tanning or fading.',
+        noteCool: 'Balanced neutral sheen for mixed outfits.'
+      },
+      {
+        id: 'silver',
+        name: 'Brushed Silver / Steel',
+        sub: 'Sterling / Stainless',
+        stops: ['#F8FAFC', '#CBD5E1', '#64748B'],
+        evalFn: p => (p.hueAngle < 50 ? 96 : p.deltaL >= 42 ? 78 : 64),
+        noteWarm: 'Works best in brushed finish with navy/ecru.',
+        noteCool: 'Top pick: crisp harmony with cool undertones.'
+      },
+      {
+        id: 'gunmetal',
+        name: 'Gunmetal / Titanium',
+        sub: 'Dark Brushed Gray',
+        stops: ['#94A3B8', '#475569', '#1E293B'],
+        evalFn: p => (p.deltaL >= 40 ? 89 : 72),
+        noteWarm: 'Great sporty alternative matching dark hair/eyes.',
+        noteCool: 'Sleek low-glare match for dark contrast.'
+      }
+    ];
+
+    function renderJewelryMetals() {
+      const p = state.profile;
+      const grid = document.getElementById('metalGrid');
+      grid.innerHTML = '';
+
+      const scored = METALS.map(m => ({ ...m, score: m.evalFn(p) })).sort((a, b) => b.score - a.score);
+      const topId = scored[0].id;
+
+      // Auto-select top recommended metal on first load if user hasn't manually changed
+      if (!state.userPickedMetal) {
+        state.selectedMetal = topId;
+      }
+
+      scored.forEach(m => {
+        const isSel = state.selectedMetal === m.id;
+        const isTop = m.id === topId;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `metal-card ${isSel ? 'selected' : ''}`;
+        card.innerHTML = `
+          <div style="display:flex; width:100%; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="metal-disc" style="background: linear-gradient(135deg, ${m.stops[0]}, ${m.stops[1]}, ${m.stops[2]});"></span>
+            ${isTop ? '<span class="rec-pill">Best Match</span>' : `<span class="mono" style="font-size:0.65rem; color:var(--muted);">${m.score}%</span>`}
+          </div>
+          <div style="font-size:0.75rem; font-weight:800; color:#fff;">${m.name}</div>
+          <div style="font-size:0.65rem; color:var(--muted); margin-top:2px;">${m.sub}</div>
+        `;
+        card.addEventListener('click', () => {
+          state.selectedMetal = m.id;
+          state.userPickedMetal = true;
+          renderJewelryMetals();
+          updateMannequinAndEvaluation();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    // --- 9. Live Mannequin Renderer, Jawline Bleed & Outfit Evaluation ---
+    function updateMannequinAndEvaluation() {
+      if (!state.profile) return;
+      const p = state.profile;
+      const { eye, skin, hair } = p.cal;
+      const activeHairHex = state.previewHairHex || hair.hex;
+
+      // Tan Fade L* shift on skin
+      const baseLab = rgbToLab(skin.r, skin.g, skin.b);
+      const shiftedL = Math.max(24, Math.min(86, baseLab.L + state.tanFadeL));
+      const topFaceRgb = labToRgb(shiftedL, baseLab.a, baseLab.b);
+      const topFaceHex = rgbToHex(topFaceRgb.r, topFaceRgb.g, topFaceRgb.b);
+
+      // Inner Tee sits directly under the chin -> primary driver of Jawline Reflectance Bleed
+      const tee = state.outfit.tee;
+      const teeLab = hslToLab(tee.h, tee.s, tee.l);
+      const bleedStrength = Math.min(0.26, Math.max(0.02, (teeLab.chroma / 100) * 0.32));
+
+      const jawRgb = labToRgb(
+        shiftedL - 2.5 + (teeLab.L - 50) * 0.04,
+        baseLab.a + (teeLab.a - baseLab.a) * bleedStrength,
+        baseLab.b + (teeLab.b - baseLab.b) * bleedStrength
+      );
+      const jawHex = rgbToHex(jawRgb.r, jawRgb.g, jawRgb.b);
+
+      const neckRgb = labToRgb(
+        shiftedL - 5,
+        baseLab.a + (teeLab.a - baseLab.a) * (bleedStrength * 1.15),
+        baseLab.b + (teeLab.b - baseLab.b) * (bleedStrength * 1.15)
+      );
+
+      document.getElementById('skinStopTop').setAttribute('stop-color', topFaceHex);
+      document.getElementById('skinStopJaw').setAttribute('stop-color', jawHex);
+      document.getElementById('avNeck').setAttribute('fill', rgbToHex(neckRgb.r, neckRgb.g, neckRgb.b));
+      document.getElementById('avHandL').setAttribute('fill', topFaceHex);
+      document.getElementById('avHandR').setAttribute('fill', topFaceHex);
+
+      document.getElementById('avHairBack').setAttribute('fill', activeHairHex);
+      document.getElementById('avHairFront').setAttribute('fill', activeHairHex);
+      document.getElementById('avBrows').setAttribute('stroke', hair.hex);
+      document.getElementById('avEyeL').setAttribute('fill', eye.hex);
+      document.getElementById('avEyeR').setAttribute('fill', eye.hex);
+
+      // Render Jacket, Inner Tee, Pants
+      const jacketHex = hslToHex(state.outfit.jacket.h, state.outfit.jacket.s, state.outfit.jacket.l);
+      const teeHex = hslToHex(tee.h, tee.s, tee.l);
+      const pantsHex = hslToHex(state.outfit.pants.h, state.outfit.pants.s, state.outfit.pants.l);
+
+      document.getElementById('avJacketL').setAttribute('fill', jacketHex);
+      document.getElementById('avJacketR').setAttribute('fill', jacketHex);
+      document.getElementById('avSleeves').setAttribute('fill', jacketHex);
+      document.getElementById('avTee').setAttribute('fill', teeHex);
+      document.getElementById('avPants').setAttribute('fill', pantsHex);
+
+      // Render Jewelry Metal Gradient
+      const metalObj = METALS.find(m => m.id === state.selectedMetal) || METALS[0];
+      document.getElementById('metalStop1').setAttribute('stop-color', metalObj.stops[0]);
+      document.getElementById('metalStop2').setAttribute('stop-color', metalObj.stops[1]);
+      document.getElementById('metalStop3').setAttribute('stop-color', metalObj.stops[2]);
+
+      // Jawline Bleed Indicator
+      const bleedPill = document.getElementById('bleedStatusPill');
+      if (teeLab.chroma > 48) {
+        bleedPill.textContent = `Jaw Bleed (Tee): High (${Math.round(bleedStrength * 100)}% Tint)`;
+        bleedPill.style.color = '#fda4af';
+      } else {
+        bleedPill.textContent = `Jaw Bleed (Tee): Low (${Math.round(bleedStrength * 100)}% Clean)`;
+        bleedPill.style.color = '#6ee7b7';
+      }
+
+      // Compute Overall 3-Piece Outfit Harmony Score & Explanation
+      const jLab = hslToLab(state.outfit.jacket.h, state.outfit.jacket.s, state.outfit.jacket.l);
+      const pLab = hslToLab(state.outfit.pants.h, state.outfit.pants.s, state.outfit.pants.l);
+      const collarDeltaL = Math.abs(jLab.L - teeLab.L);
+
+      let totalScore = 92;
+      if (collarDeltaL < 16) totalScore -= 18;
+      if (teeLab.chroma > 48) totalScore -= 14;
+      if (Math.abs(jLab.L - pLab.L) < 10 && angularDistance(state.outfit.jacket.h, state.outfit.pants.h) < 15) totalScore -= 10;
+
+      const scoreBadge = document.getElementById('outfitScoreBadge');
+      scoreBadge.textContent = `Outfit Harmony: ${Math.max(55, totalScore)}% Match`;
+
+      document.getElementById('outfitHeadline').textContent =
+        collarDeltaL >= 22 ? 'Crisp Collar Framing & Balanced Contrast' : 'Soft Tonal Layering';
+
+      document.getElementById('outfitExplanation').innerHTML =
+        `Your <strong>${tee.name}</strong> sits at the neckline (${teeLab.chroma <= 24 ? 'zero chin color bleed' : 'warm glow'}), framed by <strong>${state.outfit.jacket.name}</strong> (&Delta;L* ${collarDeltaL.toFixed(0)} collar separation) and grounded by <strong>${state.outfit.pants.name}</strong>.`;
+
+      const isWarmSkin = p.hueAngle >= 52;
+      document.getElementById('jewelryVerdictText').textContent =
+        `${metalObj.name}: ${isWarmSkin ? metalObj.noteWarm : metalObj.noteCool}`;
+    }
+
+    // --- 10. Hair Color Recommendations ---
+    function renderHairMatrix() {
+      const grid = document.getElementById('hairGrid');
+      const p = state.profile;
+      grid.innerHTML = '';
+
+      const isCool = p.hueAngle < 48 || p.skinLab.b < 14;
+      const isOlive = !isCool && p.hueAngle >= 56.5 && p.skinLab.a <= 15.5;
+
+      const options = isOlive ? [
+        { name: 'Neutral Soft Black', spec: 'Level 2 • Neutral b*', hex: '#1B1817', reason: 'Preserves your high ΔL* contrast without blue-black harshness against olive skin.' },
+        { name: 'Rich Mocha Espresso', spec: 'Level 4 • Balanced a*/b*', hex: '#38261E', reason: 'Adds subtle chocolate warmth that complements golden-olive overtones.' },
+        { name: 'Smoky Ash Brunette', spec: 'Level 4 • Anti-Brass Ash', hex: '#2D2A28', reason: 'Neutralizes warm redness while keeping facial luminance contrast crisp.' },
+        { name: 'Deep Chestnut Lowlights', spec: 'Level 5 • Controlled Warmth', hex: '#4D2C1F', reason: 'Low-lift warmth that stays harmonious even as a beach tan fades.' }
+      ] : isCool ? [
+        { name: 'Cool Obsidian Black', spec: 'Level 1–2 • Cool Blue-Base', hex: '#14151A', reason: 'Sharpens rose-neutral skin clarity and maximizes eye contrast.' },
+        { name: 'Cool Ash Espresso', spec: 'Level 4 • Ash Undertone', hex: '#383433', reason: 'Prevents orange brassiness that clashes with low-b* skin.' },
+        { name: 'Deep Plum-Burgundy', spec: 'Level 3–4 • Violet-Red', hex: '#3D1928', reason: 'Cool berry-violet reflection flatters cool-leaning skin.' },
+        { name: 'Mushroom Taupe Brown', spec: 'Level 5–6 • Cool Neutral', hex: '#544D49', reason: 'Soft smoky brown for lower-contrast cool profiles.' }
+      ] : [
+        { name: 'Dark Chocolate Brown', spec: 'Level 3 • Warm Rich', hex: '#301E16', reason: 'Anchors golden skin warmth with rich depth.' },
+        { name: 'Warm Chestnut', spec: 'Level 5 • Golden-Red', hex: '#593120', reason: 'Echoes warm carotene overtones naturally.' },
+        { name: 'Toasted Caramel Dimension', spec: 'Level 6–7 • Golden', hex: '#7D5132', reason: 'Works with warm h* undertones when paired with deeper roots.' },
+        { name: 'Deep Mahogany', spec: 'Level 4 • Warm Auburn', hex: '#4A1F1D', reason: 'Rich red-brown depth for medium-to-high contrast.' }
+      ];
+
+      options.forEach(opt => {
+        const active = state.previewHairHex === opt.hex;
+        const card = document.createElement('div');
+        card.className = `hair-card ${active ? 'active' : ''}`;
+        card.innerHTML = `
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="mono" style="font-size:0.65rem; color:var(--accent);">${opt.spec}</span>
+              <span class="swatch-dot" style="width:20px; height:20px; background:${opt.hex};"></span>
+            </div>
+            <h3 style="font-size:0.84rem; font-weight:800; color:#fff;">${opt.name}</h3>
+            <p style="font-size:0.73rem; color:var(--muted); margin-top:4px;">${opt.reason}</p>
+          </div>
+          <button type="button" class="${active ? 'btn-primary' : ''}" style="margin-top:12px; width:100%;">
+            ${active ? 'Active on Preview' : 'Preview on Avatar'}
+          </button>
+        `;
+        card.querySelector('button').addEventListener('click', () => {
+          state.previewHairHex = opt.hex;
+          updateMannequinAndEvaluation();
+          renderHairMatrix();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function showToast(msg) {
+      const area = document.getElementById('toastArea');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = `<span class="pulse-dot"></span><span>${msg}</span>`;
+      area.innerHTML = '';
+      area.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    // --- 11. Event Bindings ---
+    window.addEventListener('DOMContentLoaded', () => {
+      // Photo & Camera Inputs
+      document.getElementById('photoInput').addEventListener('change', e => {
+        if (e.target.files?.[0]) handleImageFile(e.target.files[0]);
+      });
+      document.getElementById('cameraInput').addEventListener('change', e => {
+        if (e.target.files?.[0]) handleImageFile(e.target.files[0]);
+      });
+      document.getElementById('resetDemoBtn').addEventListener('click', loadDefaultDemoPortrait);
+
+      // Clipboard Paste
+      document.getElementById('pasteImageBtn').addEventListener('click', async () => {
+        try {
+          if (!navigator.clipboard || !navigator.clipboard.read) {
+            showToast('Copy a photo in Gallery first, or use Manual Hex fallback.');
+            return;
+          }
+          const items = await navigator.clipboard.read();
+          for (const item of items) {
+            const imgType = item.types.find(t => t.startsWith('image/'));
+            if (imgType) {
+              const blob = await item.getType(imgType);
+              handleImageFile(new File([blob], 'pasted.png', { type: imgType }));
+              return;
+            }
+          }
+          showToast('No image in clipboard. Copy an image in Gallery first!');
+        } catch (err) {
+          showToast('Clipboard blocked by WebView—use Manual Hex fallback below.');
+        }
+      });
+
+      window.addEventListener('paste', e => {
+        const items = e.clipboardData?.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            handleImageFile(item.getAsFile());
+            break;
+          }
+        }
+      });
+
+      // Stepper Buttons
+      document.querySelectorAll('.step-btn').forEach(btn => {
+        btn.addEventListener('click', () => setActiveStep(btn.dataset.step));
+      });
+
+      // Photo Canvas Sampling
+      photoCanvas.addEventListener('mousemove', updateLoupe);
+      photoCanvas.addEventListener('mouseleave', () => document.getElementById('loupeBox').classList.add('hidden'));
+      photoCanvas.addEventListener('click', handlePhotoSampleClick);
+      photoCanvas.addEventListener('touchmove', updateLoupe, { passive: true });
+      photoCanvas.addEventListener('touchend', e => {
+        document.getElementById('loupeBox').classList.add('hidden');
+        handlePhotoSampleClick(e);
+      });
+
+      // White-Balance Sliders
+      const wbTemp = document.getElementById('wbTempSlider');
+      const wbTint = document.getElementById('wbTintSlider');
+      wbTemp.addEventListener('input', () => {
+        state.wbTempB = parseInt(wbTemp.value, 10);
+        syncWbSlidersUI();
+        renderFilteredPhotoCanvas();
+        computeColorimetricProfile();
+      });
+      wbTint.addEventListener('input', () => {
+        state.wbTintA = parseInt(wbTint.value, 10);
+        syncWbSlidersUI();
+        renderFilteredPhotoCanvas();
+        computeColorimetricProfile();
+      });
+      document.getElementById('resetWbBtn').addEventListener('click', () => {
+        state.wbTempB = 0; state.wbTintA = 0;
+        syncWbSlidersUI();
+        renderFilteredPhotoCanvas();
+        computeColorimetricProfile();
+      });
+
+      // Hold to Compare Raw Unfiltered
+      const holdBtn = document.getElementById('compareOriginalBtn');
+      const startHold = () => { state.showingRawHold = true; renderFilteredPhotoCanvas(); };
+      const endHold = () => { state.showingRawHold = false; renderFilteredPhotoCanvas(); };
+      holdBtn.addEventListener('mousedown', startHold);
+      holdBtn.addEventListener('mouseup', endHold);
+      holdBtn.addEventListener('mouseleave', endHold);
+      holdBtn.addEventListener('touchstart', startHold, { passive: true });
+      holdBtn.addEventListener('touchend', endHold);
+
+      // Manual Hex Fallbacks
+      function bindManual(key, pickerId, textId) {
+        const picker = document.getElementById(pickerId);
+        const text = document.getElementById(textId);
+        picker.addEventListener('input', () => {
+          const rgb = hexToRgb(picker.value);
+          if (rgb) {
+            state.rawSamples[key] = { ...rgb, hasPin: false };
+            state.wbTempB = 0; state.wbTintA = 0;
+            syncWbSlidersUI();
+            computeColorimetricProfile();
+          }
+        });
+        text.addEventListener('change', () => {
+          const rgb = hexToRgb(text.value);
+          if (rgb) {
+            state.rawSamples[key] = { ...rgb, hasPin: false };
+            state.wbTempB = 0; state.wbTintA = 0;
+            syncWbSlidersUI();
+            computeColorimetricProfile();
+          }
+        });
+      }
+      bindManual('eye', 'manualEyePicker', 'manualEyeHex');
+      bindManual('skin', 'manualSkinPicker', 'manualSkinHex');
+      bindManual('hair', 'manualHairPicker', 'manualHairHex');
+
+      // Matsuda Templates
+      document.querySelectorAll('.tpl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.templateType = btn.dataset.template;
+          document.querySelectorAll('.tpl-btn').forEach(b => b.classList.toggle('active', b.dataset.template === state.templateType));
+          rebuildMatsudaSectors();
+          renderHarmonyWheel();
+          renderOutfitBuilder();
+        });
+      });
+
+      // Depth Slice Buttons
+      document.querySelectorAll('.lslice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.wheelLSlice = btn.dataset.lslice;
+          document.querySelectorAll('.lslice-btn').forEach(b => b.classList.toggle('btn-primary', b.dataset.lslice === state.wheelLSlice));
+          renderHarmonyWheel();
+        });
+      });
+
+      // Toggle Dim Out-of-Harmony
+      const toggleDimBtn = document.getElementById('toggleDimBtn');
+      toggleDimBtn.addEventListener('click', () => {
+        state.dimOutOfHarmony = !state.dimOutOfHarmony;
+        toggleDimBtn.textContent = state.dimOutOfHarmony ? 'Filter: Safe Zones' : 'Filter: Show All';
+        toggleDimBtn.classList.toggle('btn-primary', state.dimOutOfHarmony);
+        renderHarmonyWheel();
+      });
+
+      document.getElementById('enableAllSectorsBtn').addEventListener('click', () => {
+        state.sectors.forEach(s => s.active = true);
+        rebuildMatsudaSectors();
+        renderHarmonyWheel();
+        renderOutfitBuilder();
+      });
+
+      // Wheel Interactions
+      harmonyWheel.addEventListener('mousedown', e => { state.isDraggingWheel = true; handleWheelPointer(e); });
+      window.addEventListener('mousemove', e => { if (state.isDraggingWheel) handleWheelPointer(e); });
+      window.addEventListener('mouseup', () => { state.isDraggingWheel = false; });
+      harmonyWheel.addEventListener('touchstart', e => { state.isDraggingWheel = true; handleWheelPointer(e); }, { passive: true });
+      harmonyWheel.addEventListener('touchmove', e => { if (state.isDraggingWheel) handleWheelPointer(e); }, { passive: true });
+      window.addEventListener('touchend', () => { state.isDraggingWheel = false; });
+
+      // Outfit Slot Selection & Lock Toggles
+      document.querySelectorAll('.slot-card').forEach(card => {
+        card.addEventListener('click', e => {
+          if (e.target.closest('.lock-toggle-btn')) return;
+          state.activeOutfitSlot = card.dataset.slot;
+          renderOutfitBuilder();
+          renderHarmonyWheel();
+        });
+      });
+
+      document.querySelectorAll('.lock-toggle-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const slot = btn.dataset.lock;
+          state.outfit[slot].locked = !state.outfit[slot].locked;
+          renderOutfitBuilder();
+        });
+      });
+
+      document.getElementById('autoCompleteBtn').addEventListener('click', autoCompleteUnlockedSlots);
+
+      document.getElementById('clearLocksBtn').addEventListener('click', () => {
+        ['jacket', 'tee', 'pants'].forEach(s => { state.outfit[s].locked = false; });
+        renderOutfitBuilder();
+        showToast('All garment locks cleared.');
+      });
+
+      document.getElementById('slotCustomColorPicker').addEventListener('input', e => {
+        const hsl = hexToHsl(e.target.value);
+        assignGarmentToSlot(state.activeOutfitSlot, {
+          h: hsl.h, s: hsl.s, l: hsl.l,
+          name: `Custom (${e.target.value.toUpperCase()})`,
+          locked: true
+        });
+      });
+
+      // Tan Fade Simulator
+      const tanSlider = document.getElementById('tanFadeSlider');
+      tanSlider.addEventListener('input', () => {
+        state.tanFadeL = parseInt(tanSlider.value, 10);
+        document.getElementById('tanSliderLabel').textContent = state.tanFadeL === 0
+          ? '0 L* (Photo)'
+          : `${state.tanFadeL > 0 ? '+' : ''}${state.tanFadeL} L*`;
+        updateMannequinAndEvaluation();
+      });
+
+      // Copy Outfit Hexes
+      document.getElementById('copyOutfitBtn').addEventListener('click', () => {
+        const jHex = hslToHex(state.outfit.jacket.h, state.outfit.jacket.s, state.outfit.jacket.l);
+        const tHex = hslToHex(state.outfit.tee.h, state.outfit.tee.s, state.outfit.tee.l);
+        const pHex = hslToHex(state.outfit.pants.h, state.outfit.pants.s, state.outfit.pants.l);
+        const metal = METALS.find(m => m.id === state.selectedMetal)?.name || 'Gold';
+        const summary = `Jacket: ${state.outfit.jacket.name} (${jHex}) | Inner Tee: ${state.outfit.tee.name} (${tHex}) | Pants: ${state.outfit.pants.name} (${pHex}) | Metal: ${metal}`;
+        const ta = document.createElement('textarea');
+        ta.value = summary;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Copied 3-piece outfit & metal hexes!');
+      });
+
+      document.getElementById('resetHairBtn').addEventListener('click', () => {
+        state.previewHairHex = null;
+        updateMannequinAndEvaluation();
+        renderHairMatrix();
+      });
+
+      window.addEventListener('resize', renderHarmonyWheel);
+
+      // Boot Studio
+      loadDefaultDemoPortrait();
+    });
+  </script>
+</body>
+</html>
