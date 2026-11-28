@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CIELAB &amp; Matsuda Perceptual Color Harmony Studio</title>
+  <title>CIELAB &amp; Matsuda Perceptual Color Harmony Studio — Wardrobe &amp; Capsule Builder</title>
   <style>
     :root {
-      --bg: #0d1015;
-      --surface: #151922;
-      --elevated: #1d222e;
-      --border: #2b3242;
+      --bg: #0c0f14;
+      --surface: #141821;
+      --elevated: #1c222e;
+      --border: #2a3242;
       --text: #f3f4f6;
       --muted: #9ca3af;
       --accent: #10b981;
-      --accent-dark: #064e3b;
+      --accent-soft: rgba(16, 185, 129, 0.14);
       --amber: #f59e0b;
       --rose: #f43f5e;
       --sky: #38bdf8;
+      --purple: #c084fc;
       --radius: 14px;
     }
 
@@ -44,14 +45,14 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(21, 25, 34, 0.94);
+      background: rgba(20, 24, 33, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
     }
 
     .header-inner {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -76,13 +77,13 @@
     }
 
     .brand h1 {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
 
     .brand p {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
@@ -93,11 +94,11 @@
       padding: 6px 12px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .vector-pill .label {
-      font-size: 0.65rem;
+      font-size: 0.63rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
@@ -105,28 +106,22 @@
     }
 
     .vector-pill .val {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--accent);
     }
 
     /* Main Container */
     main {
-      max-width: 1320px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 18px 16px 48px;
+      padding: 18px 16px 52px;
       display: flex;
       flex-direction: column;
       gap: 20px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    @media (min-width: 980px) {
+    @media (min-width: 1020px) {
       .grid-12 {
         display: grid;
         grid-template-columns: repeat(12, 1fr);
@@ -162,7 +157,7 @@
     }
 
     .card-sub {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -174,7 +169,7 @@
       background: var(--elevated);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       padding: 8px 12px;
       border-radius: 10px;
@@ -205,6 +200,22 @@
     .btn-primary:hover {
       background: #34d399;
       border-color: #34d399;
+    }
+
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .btn-amber:hover {
+      background: rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.35);
     }
 
     .btn-sm {
@@ -240,7 +251,7 @@
       height: 18px;
       border-radius: 50%;
       background: #fff;
-      border: 2px solid #0d1015;
+      border: 2px solid #0c0f14;
       cursor: pointer;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
     }
@@ -265,12 +276,12 @@
       text-align: left;
       padding: 9px 10px;
       border-radius: 12px;
-      background: rgba(29, 34, 46, 0.7);
+      background: rgba(28, 34, 46, 0.75);
     }
 
     .step-btn.active {
       border: 2px solid var(--accent);
-      background: rgba(16, 185, 129, 0.12);
+      background: var(--accent-soft);
     }
 
     .step-top {
@@ -316,7 +327,7 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 12px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
     }
 
     .badge-num {
@@ -337,8 +348,8 @@
     .viewport {
       position: relative;
       width: 100%;
-      min-height: 270px;
-      max-height: 400px;
+      min-height: 265px;
+      max-height: 390px;
       background: #07090c;
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -350,7 +361,7 @@
 
     #photoCanvas {
       max-width: 100%;
-      max-height: 400px;
+      max-height: 390px;
       display: block;
       cursor: crosshair;
       touch-action: none;
@@ -361,7 +372,7 @@
       top: 10px;
       left: 10px;
       z-index: 15;
-      background: rgba(13, 16, 21, 0.82);
+      background: rgba(12, 15, 20, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: var(--accent);
       padding: 4px 10px;
@@ -375,7 +386,7 @@
       top: 10px;
       right: 10px;
       z-index: 15;
-      background: rgba(13, 16, 21, 0.85);
+      background: rgba(12, 15, 20, 0.88);
       border: 1px solid rgba(255, 255, 255, 0.25);
       color: #fff;
       padding: 5px 10px;
@@ -390,7 +401,7 @@
       margin-left: -10px;
       margin-top: -10px;
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       color: #fff;
       font-size: 0.65rem;
       font-weight: 800;
@@ -398,7 +409,7 @@
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.8);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
     }
 
     .hidden { display: none !important; }
@@ -420,7 +431,7 @@
       overflow: hidden;
       background: #000;
       position: relative;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
     }
 
     .loupe-cross {
@@ -441,15 +452,15 @@
 
     #loupeReadout {
       margin-top: 4px;
-      background: rgba(0,0,0,0.9);
-      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(0, 0, 0, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 2px 6px;
       border-radius: 6px;
       font-size: 0.65rem;
       color: #fff;
     }
 
-    /* WB Controls Box */
+    /* Sub-panels */
     .sub-box {
       background: var(--elevated);
       border: 1px solid var(--border);
@@ -494,7 +505,6 @@
       margin-top: 5px;
     }
 
-    /* Manual Hex Details */
     details {
       margin-top: 10px;
     }
@@ -652,7 +662,7 @@
     .wheel-stage {
       position: relative;
       width: 100%;
-      max-width: 340px;
+      max-width: 330px;
       aspect-ratio: 1 / 1;
       margin: 14px auto;
     }
@@ -663,7 +673,7 @@
       border-radius: 50%;
       cursor: crosshair;
       touch-action: none;
-      box-shadow: 0 14px 34px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.15);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
     }
 
     #wheelMarker {
@@ -695,7 +705,48 @@
       opacity: 0.45;
     }
 
-    /* Interactive 3-Piece Outfit Builder + Jewelry */
+    /* Outfit Archetype & Dress Code Tabs */
+    .archetype-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .arch-btn {
+      flex: 1 1 auto;
+      min-width: 112px;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 11px;
+    }
+
+    .arch-btn.active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .arch-btn .arch-name {
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
+    .arch-btn .arch-desc {
+      font-size: 0.62rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .arch-btn.active .arch-desc {
+      color: #a7f3d0;
+    }
+
+    /* Dynamic Garment Slots Grid */
     .slot-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -703,8 +754,15 @@
       margin-bottom: 12px;
     }
 
-    @media (min-width: 600px) {
-      .slot-grid {
+    .slot-grid.cols-2 {
+      grid-template-columns: repeat(1, 1fr);
+    }
+
+    @media (min-width: 560px) {
+      .slot-grid.cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .slot-grid.cols-3 {
         grid-template-columns: repeat(3, 1fr);
       }
     }
@@ -716,7 +774,6 @@
       padding: 10px;
       cursor: pointer;
       transition: all 0.14s ease;
-      position: relative;
     }
 
     .slot-card.active-target {
@@ -737,7 +794,7 @@
     }
 
     .slot-role {
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -747,7 +804,7 @@
     .slot-swatch-preview {
       height: 36px;
       border-radius: 9px;
-      border: 1px solid rgba(255,255,255,0.2);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -787,7 +844,7 @@
       flex-direction: column;
       align-items: flex-start;
       justify-content: space-between;
-      height: 62px;
+      height: 64px;
       padding: 8px 9px;
       border-radius: 11px;
       border: 1px solid rgba(255, 255, 255, 0.18);
@@ -807,7 +864,7 @@
       font-size: 0.58rem;
       padding: 1px 5px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.68);
       color: #fff;
     }
 
@@ -844,8 +901,8 @@
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,0.45);
-      box-shadow: inset -3px -3px 6px rgba(0,0,0,0.45), inset 2px 2px 4px rgba(255,255,255,0.5);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: inset -3px -3px 6px rgba(0, 0, 0, 0.45), inset 2px 2px 4px rgba(255, 255, 255, 0.5);
     }
 
     .rec-pill {
@@ -890,6 +947,118 @@
       background: rgba(0, 0, 0, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.15);
       text-align: center;
+    }
+
+    /* Capsule Wardrobe Board */
+    .capsule-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .capsule-stats {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-tile {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-tile .k {
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-tile .v {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .capsule-columns {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .capsule-columns {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .cap-col {
+      background: var(--elevated);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cap-col-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #fff;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cap-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cap-item-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .cap-item-text {
+      min-width: 0;
+    }
+
+    .cap-item-name {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cap-item-sub {
+      font-size: 0.62rem;
+      color: var(--muted);
+    }
+
+    .cap-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
     }
 
     /* Hair Grid */
@@ -959,7 +1128,7 @@
         <span class="pulse-dot"></span>
         <div>
           <h1>CIELAB &amp; Matsuda Perceptual Color Harmony Studio</h1>
-          <p>Zero-dependency colorimetric analyzer, bidirectional outfit shortlister &amp; jewelry metal scorer.</p>
+          <p>Custom Dress-Code Builder (2-Piece, 3-Piece, Dress, Business) &amp; Mix-and-Match Capsule Wardrobe.</p>
         </div>
       </div>
 
@@ -982,7 +1151,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">1. Calibrated Photo &amp; 4-Step Eyedropper</h2>
-            <p class="card-sub">Fix yellow/blue lighting cast visually on the photo first, then sample Eye, Jaw/Neck Skin &amp; Hair.</p>
+            <p class="card-sub">Neutralize yellow/blue room light visually on the photo first, then sample Eye, Jaw/Neck Skin &amp; Hair.</p>
           </div>
 
           <div class="btn-group">
@@ -1030,7 +1199,7 @@
 
           <button type="button" data-step="hair" class="step-btn">
             <div class="step-top">
-              <span class="step-tag" style="color: #c084fc;">Step 3 &bull; Root</span>
+              <span class="step-tag" style="color: var(--purple);">Step 3 &bull; Root</span>
               <span id="dotHair" class="swatch-dot" style="background: #1A1715;"></span>
             </div>
             <div class="step-name">Hair Color</div>
@@ -1066,7 +1235,7 @@
           <div id="pinWhite" class="pin hidden" style="border: 2px solid var(--sky);">0</div>
           <div id="pinEye" class="pin hidden" style="border: 2px solid var(--accent);">1</div>
           <div id="pinSkin" class="pin hidden" style="border: 2px solid var(--amber);">2</div>
-          <div id="pinHair" class="pin hidden" style="border: 2px solid #c084fc;">3</div>
+          <div id="pinHair" class="pin hidden" style="border: 2px solid var(--purple);">3</div>
         </div>
 
         <!-- Live Visual White-Balance Sliders -->
@@ -1210,7 +1379,7 @@
 
     </div>
 
-    <!-- ROW 2: MATSUDA HARMONY WHEEL + INTERACTIVE 3-PIECE OUTFIT BUILDER & JEWELRY -->
+    <!-- ROW 2: MATSUDA HARMONY WHEEL + CUSTOM DRESS-CODE OUTFIT BUILDER -->
     <div class="grid-12">
 
       <!-- Left 5 Cols: Matsuda Wheel & Harmony Templates -->
@@ -1253,7 +1422,7 @@
             <span id="tplGuideVibe" style="font-size:0.68rem; color:var(--amber); font-weight:700;">Balanced &amp; Versatile</span>
           </div>
           <p id="tplGuideHowToWear" style="font-size:0.72rem; color:#d1d5db;">
-            Pair Jacket + Pants from the warm wings (e.g., olive jacket + cream/brown pants) and use the opposite cool slice for your Inner Tee (deep navy) — or vice versa.
+            Pair Top/Layer + Bottom from the warm wings and use the opposite cool slice for an accent piece — or vice versa.
           </p>
         </div>
 
@@ -1283,74 +1452,57 @@
         </div>
       </section>
 
-      <!-- Right 7 Cols: Interactive 3-Piece Outfit Builder (Jacket / Inner Tee / Pants) + Jewelry + Live Mannequin -->
+      <!-- Right 7 Cols: Custom Dress-Code Archetype Switcher + Bidirectional Shortlister + Mannequin -->
       <section class="card col-7">
         <div class="card-header">
           <div>
-            <h2 class="card-title">4. Interactive Outfit &amp; Jewelry Shortlister</h2>
-            <p class="card-sub">Lock <strong>Jacket</strong>, <strong>Inner Tee</strong>, or <strong>Pants</strong> first — the remaining slots automatically shortlist compatible shades.</p>
+            <h2 class="card-title">4. Custom Outfit &amp; Dress-Code Builder</h2>
+            <p class="card-sub">Switch dress codes below, lock any piece first, and save combinations into your Capsule Wardrobe.</p>
           </div>
 
           <div class="btn-group">
             <button id="autoCompleteBtn" type="button" class="btn-sm btn-primary">Auto-Complete</button>
             <button id="clearLocksBtn" type="button" class="btn-sm">Clear Locks</button>
+            <button id="saveOutfitToCapsuleBtn" type="button" class="btn-sm btn-amber">+ Save to Capsule</button>
           </div>
         </div>
 
-        <!-- 3 Garment Slots: Jacket / Inner Tee / Pants -->
-        <div class="slot-grid">
-          <!-- Slot 1: Jacket / Overshirt -->
-          <div id="slotCard-jacket" class="slot-card active-target" data-slot="jacket">
-            <div class="slot-head">
-              <span class="slot-role">1. Jacket / Overshirt</span>
-              <button type="button" class="lock-toggle-btn btn-sm" data-lock="jacket" title="Lock or unlock this garment">Unlocked</button>
-            </div>
-            <div id="slotPreview-jacket" class="slot-swatch-preview" style="background:#3D5229;">
-              <span id="slotHex-jacket" class="mono" style="font-size:0.7rem; font-weight:700; color:#fff;">#3D5229</span>
-              <span id="slotActiveBadge-jacket" style="font-size:0.62rem; background:rgba(0,0,0,0.6); padding:2px 6px; border-radius:999px; color:#6ee7b7;">Editing</span>
-            </div>
-            <div id="slotName-jacket" class="slot-title">Olive Overshirt</div>
-            <div id="slotMetrics-jacket" class="slot-meta mono">L* 32 &bull; C* 26</div>
-          </div>
-
-          <!-- Slot 2: Inner Tee -->
-          <div id="slotCard-tee" class="slot-card" data-slot="tee">
-            <div class="slot-head">
-              <span class="slot-role">2. Inner Tee (Collar)</span>
-              <button type="button" class="lock-toggle-btn btn-sm" data-lock="tee" title="Lock or unlock this garment">Unlocked</button>
-            </div>
-            <div id="slotPreview-tee" class="slot-swatch-preview" style="background:#EAE2D3;">
-              <span id="slotHex-tee" class="mono" style="font-size:0.7rem; font-weight:700; color:#111;">#EAE2D3</span>
-              <span id="slotActiveBadge-tee" class="hidden" style="font-size:0.62rem; background:rgba(0,0,0,0.75); padding:2px 6px; border-radius:999px; color:#6ee7b7;">Editing</span>
-            </div>
-            <div id="slotName-tee" class="slot-title">Warm Ecru Tee</div>
-            <div id="slotMetrics-tee" class="slot-meta mono">L* 90 &bull; C* 10</div>
-          </div>
-
-          <!-- Slot 3: Pants -->
-          <div id="slotCard-pants" class="slot-card" data-slot="pants">
-            <div class="slot-head">
-              <span class="slot-role">3. Pants / Trousers</span>
-              <button type="button" class="lock-toggle-btn btn-sm" data-lock="pants" title="Lock or unlock this garment">Unlocked</button>
-            </div>
-            <div id="slotPreview-pants" class="slot-swatch-preview" style="background:#3A281E;">
-              <span id="slotHex-pants" class="mono" style="font-size:0.7rem; font-weight:700; color:#fff;">#3A281E</span>
-              <span id="slotActiveBadge-pants" class="hidden" style="font-size:0.62rem; background:rgba(0,0,0,0.75); padding:2px 6px; border-radius:999px; color:#6ee7b7;">Editing</span>
-            </div>
-            <div id="slotName-pants" class="slot-title">Espresso Chinos</div>
-            <div id="slotMetrics-pants" class="slot-meta mono">L* 19 &bull; C* 13</div>
-          </div>
+        <!-- 5 Outfit Archetypes / Dress Codes -->
+        <div class="archetype-bar" id="archetypeBar">
+          <button type="button" class="arch-btn active" data-arch="twoPiece">
+            <span class="arch-name">2-Piece Everyday</span>
+            <span class="arch-desc">Shirt + Pants</span>
+          </button>
+          <button type="button" class="arch-btn" data-arch="threePiece">
+            <span class="arch-name">3-Piece Layered</span>
+            <span class="arch-desc">Jacket + Tee + Pants</span>
+          </button>
+          <button type="button" class="arch-btn" data-arch="dress">
+            <span class="arch-name">Dress / One-Piece</span>
+            <span class="arch-desc">Dress + Bag/Shoes</span>
+          </button>
+          <button type="button" class="arch-btn" data-arch="bizCasual">
+            <span class="arch-name">Business Casual</span>
+            <span class="arch-desc">Blazer + Shirt + Chinos</span>
+          </button>
+          <button type="button" class="arch-btn" data-arch="bizFormal">
+            <span class="arch-name">Business Formal</span>
+            <span class="arch-desc">Suit + Shirt + Tie</span>
+          </button>
         </div>
+
+        <!-- Dynamic Garment Slots Container -->
+        <div id="dynamicSlotsContainer" class="slot-grid cols-2"></div>
 
         <!-- Shortlisted Harmonic Swatches for the Selected Slot -->
         <div class="sub-box" style="margin-top:0; margin-bottom:14px;">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px;">
             <div>
               <span style="font-size:0.76rem; font-weight:800; color:#fff;">
-                Shortlisted Swatches for: <span id="activeSlotHeading" style="color:var(--accent);">1. Jacket / Overshirt</span>
+                Shortlisted Swatches for: <span id="activeSlotHeading" style="color:var(--accent);">1. Top / Shirt</span>
               </span>
               <p id="shortlistRuleNote" style="font-size:0.69rem; color:var(--muted); margin-top:2px;">
-                Tap any swatch to assign &amp; lock this slot, automatically filtering the remaining two garments.
+                Tap any swatch to assign &amp; lock this garment, automatically filtering the remaining slots.
               </p>
             </div>
             <label class="btn-label btn-sm">
@@ -1373,10 +1525,10 @@
           <div id="metalGrid" class="metal-grid"></div>
         </div>
 
-        <!-- Live Layered Mannequin Preview + Jawline Bleed & Tan Fade -->
+        <!-- Live Multi-Archetype Mannequin Preview + Jawline Bleed & Tan Fade -->
         <div class="avatar-layout">
           <div class="mannequin-box">
-            <svg viewBox="0 0 220 275" style="width:100%; max-width:205px; height:auto;">
+            <svg viewBox="0 0 220 278" style="width:100%; max-width:205px; height:auto;">
               <defs>
                 <linearGradient id="jawReflectGrad" x1="0%" y1="0%" x2="0%" y2="100%">
                   <stop offset="55%" id="skinStopTop" stop-color="#BA8963" />
@@ -1406,35 +1558,78 @@
               <!-- Mouth -->
               <path d="M103,71 Q110,74 117,71" stroke="rgba(95,38,38,0.55)" stroke-width="1.9" fill="none" stroke-linecap="round" />
 
-              <!-- Pants / Trousers -->
-              <path id="avPants" d="M74,178 L146,178 L152,268 L115,268 L110,206 L105,268 L68,268 Z" fill="#3A281E" />
-              <!-- Belt & Jewelry Buckle -->
-              <rect x="74" y="172" width="72" height="8" rx="2" fill="#171412" />
-              <rect x="104" y="171" width="12" height="10" rx="2" fill="url(#metalGrad)" />
-
-              <!-- Inner Tee Base (Visible at Neckline & Center Torso) -->
-              <path id="avTee" d="M62,106 L94,98 Q110,114 126,98 L158,106 L154,176 L66,176 Z" fill="#EAE2D3" />
-              <!-- Subtle Neck Chain Jewelry -->
-              <path d="M96,102 Q110,122 124,102" stroke="url(#metalGrad)" stroke-width="2" fill="none" />
-
-              <!-- Arms (Jacket Sleeves) & Hands + Watch -->
-              <path id="avSleeves" d="M62,106 L44,174 L60,178 L72,126 L148,126 L160,178 L176,174 L158,106 Z" fill="#3D5229" />
               <!-- Hands -->
               <circle id="avHandL" cx="51" cy="183" r="7" fill="#BA8963" />
               <circle id="avHandR" cx="169" cy="183" r="7" fill="#BA8963" />
-              <!-- Watch / Bracelet on Left Wrist -->
-              <rect x="44" y="173" width="14" height="5" rx="2" fill="url(#metalGrad)" />
 
-              <!-- Open Jacket / Overshirt Left & Right Panels -->
-              <path id="avJacketL" d="M62,106 L93,98 L98,178 L64,178 Z" fill="#3D5229" />
-              <path id="avJacketR" d="M158,106 L127,98 L122,178 L156,178 Z" fill="#3D5229" />
-              <!-- Jacket Lapel / Edge Shading -->
-              <line x1="93" y1="98" x2="98" y2="178" stroke="rgba(0,0,0,0.35)" stroke-width="1.5" />
-              <line x1="127" y1="98" x2="122" y2="178" stroke="rgba(0,0,0,0.35)" stroke-width="1.5" />
+              <!-- LAYER A: 2-PIECE EVERYDAY (Shirt + Pants) -->
+              <g id="svgGroupTwoPiece">
+                <path id="tpPants" d="M74,176 L146,176 L152,268 L115,268 L110,206 L105,268 L68,268 Z" fill="#3A281E" />
+                <rect x="74" y="171" width="72" height="7" rx="2" fill="#171412" />
+                <rect x="104" y="170" width="12" height="9" rx="2" fill="url(#metalGrad)" />
+                <path id="tpShirt" d="M62,106 L94,98 Q110,114 126,98 L158,106 L174,152 L157,157 L150,130 L150,174 L70,174 L70,130 L63,157 L46,152 Z" fill="#3D5229" />
+                <!-- Bare Forearms when wearing short sleeves -->
+                <path id="tpArmL" d="M48,153 L62,157 L55,180 L45,178 Z" fill="#BA8963" />
+                <path id="tpArmR" d="M172,153 L158,157 L165,180 L175,178 Z" fill="#BA8963" />
+              </g>
+
+              <!-- LAYER B: 3-PIECE & BUSINESS CASUAL (Jacket/Blazer + Inner Shirt + Pants) -->
+              <g id="svgGroupLayered" class="hidden">
+                <path id="lyPants" d="M74,178 L146,178 L152,268 L115,268 L110,206 L105,268 L68,268 Z" fill="#3A281E" />
+                <rect x="74" y="172" width="72" height="8" rx="2" fill="#171412" />
+                <rect x="104" y="171" width="12" height="10" rx="2" fill="url(#metalGrad)" />
+                <path id="lyInner" d="M62,106 L94,98 Q110,114 126,98 L158,106 L154,176 L66,176 Z" fill="#EAE2D3" />
+                <!-- Optional Collared Placket for Business Casual -->
+                <path id="lyCollar" d="M94,98 L110,116 L126,98 L120,108 L110,120 L100,108 Z" fill="rgba(0,0,0,0.16)" />
+                <path id="lySleeves" d="M62,106 L44,174 L60,178 L72,126 L148,126 L160,178 L176,174 L158,106 Z" fill="#3D5229" />
+                <path id="lyJacketL" d="M62,106 L93,98 L98,178 L64,178 Z" fill="#3D5229" />
+                <path id="lyJacketR" d="M158,106 L127,98 L122,178 L156,178 Z" fill="#3D5229" />
+                <line x1="93" y1="98" x2="98" y2="178" stroke="rgba(0,0,0,0.35)" stroke-width="1.5" />
+                <line x1="127" y1="98" x2="122" y2="178" stroke="rgba(0,0,0,0.35)" stroke-width="1.5" />
+              </g>
+
+              <!-- LAYER C: DRESS / ONE-PIECE + SHOES/BAG ACCENT -->
+              <g id="svgGroupDress" class="hidden">
+                <!-- Bare Legs -->
+                <path id="drLegs" d="M88,225 L105,225 L104,264 L89,264 Z M115,225 L132,225 L131,264 L116,264 Z" fill="#BA8963" />
+                <!-- Bare Arms -->
+                <path id="drArms" d="M63,108 L46,178 L56,180 L72,124 L148,124 L164,180 L174,178 L157,108 Z" fill="#BA8963" />
+                <!-- Tailored Midi Dress -->
+                <path id="drDress" d="M65,106 L92,98 Q110,115 128,98 L155,106 L146,154 L164,228 L56,228 L74,154 Z" fill="#3D5229" />
+                <!-- Waist Accent Belt -->
+                <rect x="73" y="150" width="74" height="7" rx="2" fill="#3A281E" />
+                <rect x="104" y="149" width="12" height="9" rx="2" fill="url(#metalGrad)" />
+                <!-- Structured Handbag & Shoes in Accent Color -->
+                <rect id="drBag" x="156" y="182" width="24" height="20" rx="4" fill="#3A281E" stroke="rgba(255,255,255,0.2)" stroke-width="1" />
+                <path d="M162,182 Q168,172 174,182" stroke="url(#metalGrad)" stroke-width="2" fill="none" />
+                <path id="drShoes" d="M87,262 L105,262 L106,271 L85,271 Z M115,262 L133,262 L135,271 L114,271 Z" fill="#3A281E" />
+              </g>
+
+              <!-- LAYER D: BUSINESS FORMAL (Suit Jacket & Trousers + Dress Shirt + Tie/Pocket Square) -->
+              <g id="svgGroupFormal" class="hidden">
+                <!-- Suit Trousers -->
+                <path id="fmTrousers" d="M74,178 L146,178 L152,268 L115,268 L110,206 L105,268 L68,268 Z" fill="#1F2937" />
+                <!-- Dress Shirt -->
+                <path id="fmShirt" d="M66,106 L94,98 L110,112 L126,98 L154,106 L150,176 L70,176 Z" fill="#F3EFE6" />
+                <!-- Tie & Pocket Square (Accent Slot) -->
+                <polygon id="fmTie" points="106,108 114,108 116,154 110,164 104,154" fill="#7F1D1D" />
+                <polygon id="fmPocketSq" points="131,134 143,134 141,126 133,128" fill="#7F1D1D" />
+                <!-- Suit Sleeves & Jacket Panels with Lapels -->
+                <path id="fmSleeves" d="M62,106 L44,174 L60,178 L72,126 L148,126 L160,178 L176,174 L158,106 Z" fill="#1F2937" />
+                <path id="fmJacketL" d="M62,106 L93,98 L108,148 L104,180 L64,180 Z" fill="#1F2937" />
+                <path id="fmJacketR" d="M158,106 L127,98 L112,148 L116,180 L156,180 Z" fill="#1F2937" />
+                <!-- Lapel Lines -->
+                <polyline points="93,98 86,124 108,148" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.3" />
+                <polyline points="127,98 134,124 112,148" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.3" />
+              </g>
+
+              <!-- Universal Jewelry Accents: Watch & Neck Chain -->
+              <path d="M96,102 Q110,120 124,102" stroke="url(#metalGrad)" stroke-width="1.8" fill="none" />
+              <rect x="44" y="173" width="14" height="5" rx="2" fill="url(#metalGrad)" />
             </svg>
 
             <div id="bleedStatusPill" class="bleed-pill mono" style="color:#6ee7b7;">
-              Jaw Bleed (Inner Tee): Low &amp; Clean
+              Jaw Bleed: Low &amp; Clean
             </div>
           </div>
 
@@ -1450,7 +1645,7 @@
 
               <h3 id="outfitHeadline" style="font-size:0.88rem; font-weight:800; color:#fff;">Clean Contrast &amp; Low Chin Bounce</h3>
               <p id="outfitExplanation" style="font-size:0.75rem; color:#d1d5db; margin-top:4px; line-height:1.45;">
-                Your <strong>Warm Ecru Inner Tee</strong> keeps chin reflection neutral, framed cleanly by the deeper <strong>Olive Overshirt</strong> (&Delta;L* 58) and anchored by <strong>Espresso Chinos</strong>.
+                Your top and bottom create clean lightness separation while keeping facial reflectance low.
               </p>
 
               <div id="jewelrySummaryBox" style="margin-top:10px; padding:8px 10px; border-radius:10px; background:var(--surface); border:1px solid var(--border); font-size:0.73rem;">
@@ -1477,13 +1672,86 @@
 
     </div>
 
-    <!-- ROW 3: ALGORITHMIC HAIR COLOR RECOMMENDATIONS -->
+    <!-- ROW 3: MY CAPSULE WARDROBE BOARD (MIX-AND-MATCH ENGINE) -->
     <section class="card">
       <div class="card-header">
         <div>
-          <span class="mono" style="font-size:0.68rem; color:var(--accent); font-weight:700;">5. HAIR TONE MATRIX</span>
+          <span class="mono" style="font-size:0.68rem; color:var(--amber); font-weight:700;">5. CAPSULE WARDROBE MATRIX</span>
+          <h2 class="card-title">My Capsule Wardrobe &amp; Mix-and-Match Combinator</h2>
+          <p class="card-sub">Save your favorite pieces or full outfits from above to build a compact capsule where every top pairs cleanly with your bottoms and layers.</p>
+        </div>
+
+        <div class="btn-group">
+          <button id="seedStarterCapsuleBtn" type="button" class="btn-sm btn-primary">Load Recommended Starter Capsule</button>
+          <button id="exportCapsuleTextBtn" type="button" class="btn-sm">Copy Capsule List</button>
+          <button id="exportCapsuleJsonBtn" type="button" class="btn-sm">Export JSON</button>
+          <button id="clearCapsuleBtn" type="button" class="btn-sm btn-danger">Clear Capsule</button>
+        </div>
+      </div>
+
+      <!-- Mix-and-Match Metrics -->
+      <div class="capsule-stats">
+        <div class="stat-tile">
+          <div class="k">Total Capsule Pieces</div>
+          <div id="capTotalPieces" class="v mono">0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="k">Possible Valid Outfits</div>
+          <div id="capComboCount" class="v mono" style="color:var(--accent);">0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="k">Mix-and-Match Harmony</div>
+          <div id="capHarmonyScore" class="v mono" style="color:var(--amber);">—</div>
+        </div>
+        <div class="stat-tile">
+          <div class="k">Recommended Metal</div>
+          <div id="capMetalSummary" class="v" style="font-size:0.88rem;">Warm Yellow Gold</div>
+        </div>
+      </div>
+
+      <!-- 4 Category Columns -->
+      <div class="capsule-columns">
+        <div class="cap-col">
+          <div class="cap-col-head">
+            <span>Tops &amp; Shirts</span>
+            <span id="capCount-tops" class="mono" style="color:var(--accent);">0</span>
+          </div>
+          <div id="capList-tops" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
+        <div class="cap-col">
+          <div class="cap-col-head">
+            <span>Layers, Blazers &amp; Suits</span>
+            <span id="capCount-layers" class="mono" style="color:var(--accent);">0</span>
+          </div>
+          <div id="capList-layers" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
+        <div class="cap-col">
+          <div class="cap-col-head">
+            <span>Bottoms &amp; Dresses</span>
+            <span id="capCount-bottoms" class="mono" style="color:var(--accent);">0</span>
+          </div>
+          <div id="capList-bottoms" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+
+        <div class="cap-col">
+          <div class="cap-col-head">
+            <span>Accents, Ties &amp; Bags</span>
+            <span id="capCount-accents" class="mono" style="color:var(--accent);">0</span>
+          </div>
+          <div id="capList-accents" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 4: ALGORITHMIC HAIR COLOR RECOMMENDATIONS -->
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <span class="mono" style="font-size:0.68rem; color:var(--accent); font-weight:700;">6. HAIR TONE MATRIX</span>
           <h2 class="card-title">Hair Shades Matched to Your h* Undertone &amp; &Delta;L* Contrast</h2>
-          <p class="card-sub">Click any hair shade to preview it directly on the avatar above.</p>
+          <p class="card-sub">Click any hair shade to preview it directly on the mannequin above.</p>
         </div>
         <button id="resetHairBtn" type="button" class="btn-sm">Reset to Sampled Hair</button>
       </div>
@@ -1498,11 +1766,70 @@
   <script>
     /**
      * ============================================================================
-     * CIELAB & MATSUDA PERCEPTUAL COLOR HARMONY ENGINE
+     * CIELAB & MATSUDA PERCEPTUAL COLOR HARMONY STUDIO — WARDROBE & CAPSULE BUILDER
      * Zero external dependencies — Pure sRGB <-> CIELAB D65, Matsuda Sectors,
-     * Bidirectional 3-Slot Outfit Shortlisting & Jewelry Metal Scoring.
+     * 5 Dress-Code Archetypes, Bidirectional Constraint Shortlister,
+     * Persistent Mix-and-Match Capsule Wardrobe & Jewelry Metal Scorer.
      * ============================================================================
      */
+
+    const ARCHETYPES = {
+      twoPiece: {
+        id: 'twoPiece',
+        name: '2-Piece Everyday',
+        formality: 'casual',
+        maxChroma: 52,
+        slots: [
+          { key: 'top', role: '1. Top / Shirt (Chin Zone)', capCat: 'tops', defaultItem: { h: 92, s: 33, l: 25, name: 'Olive Crew Tee', locked: false } },
+          { key: 'bottom', role: '2. Bottom / Pants', capCat: 'bottoms', defaultItem: { h: 36, s: 28, l: 76, name: 'Warm Ecru Chinos', locked: false } }
+        ]
+      },
+      threePiece: {
+        id: 'threePiece',
+        name: '3-Piece Layered',
+        formality: 'casual',
+        maxChroma: 52,
+        slots: [
+          { key: 'layer', role: '1. Jacket / Overshirt', capCat: 'layers', defaultItem: { h: 92, s: 33, l: 24, name: 'Olive Overshirt', locked: false } },
+          { key: 'inner', role: '2. Inner Tee (Chin Zone)', capCat: 'tops', defaultItem: { h: 38, s: 34, l: 87, name: 'Warm Ecru Tee', locked: false } },
+          { key: 'bottom', role: '3. Pants / Trousers', capCat: 'bottoms', defaultItem: { h: 21, s: 31, l: 17, name: 'Espresso Chinos', locked: false } }
+        ]
+      },
+      dress: {
+        id: 'dress',
+        name: 'Dress / One-Piece',
+        formality: 'smart',
+        maxChroma: 48,
+        slots: [
+          { key: 'onepiece', role: '1. Dress / Jumpsuit (Full)', capCat: 'bottoms', defaultItem: { h: 14, s: 44, l: 31, name: 'Terracotta Midi Dress', locked: false } },
+          { key: 'accent', role: '2. Shoes / Belt / Bag', capCat: 'accents', defaultItem: { h: 21, s: 31, l: 17, name: 'Espresso Leather Bag', locked: false } }
+        ]
+      },
+      bizCasual: {
+        id: 'bizCasual',
+        name: 'Business Casual',
+        formality: 'bizCasual',
+        maxChroma: 38,
+        slots: [
+          { key: 'layer', role: '1. Blazer / Knit Layer', capCat: 'layers', defaultItem: { h: 214, s: 42, l: 20, name: 'Deep Navy Blazer', locked: false } },
+          { key: 'inner', role: '2. Collared Shirt / Blouse', capCat: 'tops', defaultItem: { h: 38, s: 30, l: 88, name: 'Cream Oxford Shirt', locked: false } },
+          { key: 'bottom', role: '3. Chinos / Tailored Skirt', capCat: 'bottoms', defaultItem: { h: 35, s: 25, l: 68, name: 'Warm Stone Chinos', locked: false } }
+        ]
+      },
+      bizFormal: {
+        id: 'bizFormal',
+        name: 'Business Formal',
+        formality: 'bizFormal',
+        maxChroma: 34,
+        slots: [
+          { key: 'suit', role: '1. Suit Jacket & Trousers', capCat: 'layers', defaultItem: { h: 215, s: 36, l: 17, name: 'Midnight Navy Suit', locked: false } },
+          { key: 'shirt', role: '2. Dress Shirt (Collar)', capCat: 'tops', defaultItem: { h: 40, s: 26, l: 91, name: 'Warm Ivory Dress Shirt', locked: false } },
+          { key: 'tie', role: '3. Tie / Pocket Square', capCat: 'accents', defaultItem: { h: 352, s: 46, l: 24, name: 'Burgundy Silk Tie', locked: false } }
+        ]
+      }
+    };
+
+    const CAPSULE_STORAGE_KEY = 'cielab_matsuda_capsule_v1';
 
     const state = {
       activeStep: 'eye',
@@ -1518,23 +1845,22 @@
 
       profile: null,
 
-      templateType: 'Y', // 'Y' | 'V' | 'I' | 'X'
-      wheelLSlice: 'deep', // 'deep' | 'mid' | 'light'
+      templateType: 'Y',
+      wheelLSlice: 'deep',
       dimOutOfHarmony: true,
       sectors: [],
 
-      // 3-Piece Outfit Builder State ('jacket' | 'tee' | 'pants')
-      activeOutfitSlot: 'jacket',
-      outfit: {
-        jacket: { h: 92,  s: 33, l: 24, name: 'Olive Overshirt',  locked: false },
-        tee:    { h: 38,  s: 34, l: 87, name: 'Warm Ecru Tee',    locked: false },
-        pants:  { h: 21,  s: 31, l: 17, name: 'Espresso Chinos',  locked: false }
-      },
+      archetypeId: 'twoPiece',
+      activeSlotKey: 'top',
+      outfitSlots: {}, // populated per archetype
 
-      selectedMetal: 'gold', // 'gold' | 'champagne' | 'silver' | 'gunmetal'
+      selectedMetal: 'gold',
+      userPickedMetal: false,
       tanFadeL: 0,
       previewHairHex: null,
-      isDraggingWheel: false
+      isDraggingWheel: false,
+
+      capsule: [] // { id, category: 'tops'|'layers'|'bottoms'|'accents', name, h, s, l, hex }
     };
 
     const rawCanvas = document.createElement('canvas');
@@ -1729,14 +2055,12 @@
       rawCtx.fillStyle = '#222630';
       rawCtx.fillRect(0, 0, w, h);
 
-      // White Reference Card
       rawCtx.fillStyle = '#F4F4F2';
       rawCtx.fillRect(26, 32, 70, 96);
       rawCtx.fillStyle = '#6B7280';
       rawCtx.font = 'bold 10px sans-serif';
       rawCtx.fillText('WHITE REF', 34, 118);
 
-      // Jacket
       rawCtx.fillStyle = '#1B1E24';
       rawCtx.beginPath();
       rawCtx.moveTo(90, 400);
@@ -1745,7 +2069,6 @@
       rawCtx.quadraticCurveTo(370, 310, 410, 400);
       rawCtx.fill();
 
-      // Neck & Face
       rawCtx.fillStyle = '#AE7E58';
       rawCtx.fillRect(214, 240, 72, 74);
 
@@ -1762,7 +2085,6 @@
       rawCtx.ellipse(250, 178, 70, 88, 0, 0, Math.PI * 2);
       rawCtx.fill();
 
-      // Hair Front
       rawCtx.fillStyle = '#1A1715';
       rawCtx.beginPath();
       rawCtx.moveTo(176, 158);
@@ -1772,7 +2094,6 @@
       rawCtx.quadraticCurveTo(195, 108, 176, 158);
       rawCtx.fill();
 
-      // Brows & Eyes
       rawCtx.strokeStyle = '#1A1715';
       rawCtx.lineWidth = 4.5;
       rawCtx.lineCap = 'round';
@@ -1800,7 +2121,6 @@
         rawCtx.fill();
       });
 
-      // Nose & Mouth
       rawCtx.strokeStyle = 'rgba(105, 64, 42, 0.45)';
       rawCtx.lineWidth = 2.2;
       rawCtx.beginPath();
@@ -1844,7 +2164,7 @@
       state.previewHairHex = null;
       renderFilteredPhotoCanvas();
       setActiveStep('white');
-      showToast('Photo loaded! Step 0: tap white background/shirt, or tap Step 1: Eye.');
+      showToast('Photo loaded! Step 0: tap white background/shirt, or Step 1: Eye.');
     }
 
     function handleImageFile(file) {
@@ -1955,7 +2275,7 @@
         setActiveStep('hair');
         showToast('Skin sampled. Next: tap Hair Root.');
       } else {
-        showToast('All 3 features sampled! Outfit shortlister & jewelry updated.');
+        showToast('All 3 features sampled! Outfit builder & capsule updated.');
       }
     }
 
@@ -2044,6 +2364,7 @@
       renderOutfitBuilder();
       renderJewelryMetals();
       updateMannequinAndEvaluation();
+      renderCapsuleBoard();
       renderHairMatrix();
     }
 
@@ -2076,17 +2397,17 @@
       Y: {
         title: 'Y-Type: Split-Complementary (2 Warm Wings + 1 Cool Slice)',
         vibe: 'Balanced & Versatile',
-        howToWear: 'Pair Jacket + Pants from the warm wings (e.g., olive jacket + cream/brown pants) and use the opposite cool slice for your Inner Tee (deep navy) — or vice versa.'
+        howToWear: 'Pair Top/Layer + Bottom from the warm wings and use the opposite cool slice for an accent piece — or vice versa.'
       },
       V: {
         title: 'V-Type: Analogous (1 Wide Warm/Olive Slice)',
         vibe: 'Chill & Effortless',
-        howToWear: 'Build Jacket, Inner Tee, and Pants from the same warm earthy arc using dark/light contrast (e.g., dark olive jacket + warm ecru tee + chocolate pants).'
+        howToWear: 'Build your whole outfit from the same warm earthy arc using dark/light contrast (e.g., dark olive shirt + warm ecru pants).'
       },
       I: {
         title: 'I-Type: Complementary (Warm Slice vs. Cool Opposite Slice)',
         vibe: 'Sharp & Clean',
-        howToWear: 'Pick your Jacket or Inner Tee from one slice and your Pants from the opposite slice (e.g., deep teal jacket + ecru tee + warm brown pants).'
+        howToWear: 'Pick your top/layer from one slice and your bottom from the opposite slice (e.g., deep teal shirt + warm brown pants).'
       },
       X: {
         title: 'X-Type: Double-Complementary (Wide Warm + Wide Cool)',
@@ -2162,6 +2483,7 @@
 
     function evaluateColorHarmony(h, s, l) {
       const p = state.profile;
+      if (!p) return { ok: true, sectorId: 'neutral' };
       const lab = hslToLab(h, s, l);
 
       if (lab.chroma < 14) {
@@ -2186,6 +2508,7 @@
     }
 
     function renderHarmonyWheel() {
+      if (!state.profile) return;
       const size = Math.floor(harmonyWheel.parentElement.clientWidth);
       if (size <= 0) return;
       const dpr = window.devicePixelRatio || 1;
@@ -2226,9 +2549,9 @@
             const check = evaluateColorHarmony(angle, s, l);
             if (!check.ok) {
               const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-              r = Math.round(lum * 0.2 + 21);
-              g = Math.round(lum * 0.2 + 25);
-              b = Math.round(lum * 0.2 + 34);
+              r = Math.round(lum * 0.2 + 20);
+              g = Math.round(lum * 0.2 + 24);
+              b = Math.round(lum * 0.2 + 33);
             }
           }
 
@@ -2243,7 +2566,8 @@
 
     function updateWheelMarker() {
       const marker = document.getElementById('wheelMarker');
-      const cur = state.outfit[state.activeOutfitSlot];
+      const cur = state.outfitSlots[state.activeSlotKey];
+      if (!cur) return;
       const rad = (cur.h * Math.PI) / 180;
       let rNorm = 0.5;
       if (state.wheelLSlice === 'deep') rNorm = Math.min(0.95, Math.max(0.06, (88 - cur.l) / 66));
@@ -2279,314 +2603,304 @@
         l = Math.round(92 - rNorm * 24);
       }
 
-      assignGarmentToSlot(state.activeOutfitSlot, {
+      assignGarmentToSlot(state.activeSlotKey, {
         h, s, l,
         name: `Custom (${h}°)`,
         locked: true
       });
     }
 
-    // --- 7. Interactive 3-Slot Outfit Builder & Bidirectional Constraint Shortlister ---
-    function generateCandidatePool() {
-      const pool = [];
+    // --- 7. Custom Dress-Code Archetype Switcher & Bidirectional Constraint Engine ---
+    function switchArchetype(archId, skipRender = false) {
+      state.archetypeId = archId;
+      const arch = ARCHETYPES[archId];
+      state.outfitSlots = {};
+      arch.slots.forEach(s => {
+        state.outfitSlots[s.key] = { ...s.defaultItem };
+      });
+      state.activeSlotKey = arch.slots[0].key;
 
-      // 1. Add center & rich variants from each active Matsuda sector
-      state.sectors.forEach(sec => {
-        if (!sec.active) return;
-        const baseName = sec.label.split(':')[1] ? sec.label.split(':')[1].split('/')[0].trim() : sec.label;
-        pool.push({
-          h: sec.center, s: 36, l: 23,
-          name: `Deep ${baseName}`,
-          sectorId: sec.id,
-          isNeutral: false
-        });
-        pool.push({
-          h: wrapHue(sec.center + 6), s: 32, l: 38,
-          name: `Mid ${baseName}`,
-          sectorId: sec.id,
-          isNeutral: false
-        });
+      document.querySelectorAll('.arch-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.arch === archId);
       });
 
-      // 2. Always include calibrated wardrobe neutrals (Low-bleed foundations)
-      const neutrals = [
-        { h: 38,  s: 34, l: 87, name: 'Warm Ecru',       sectorId: 'neutral', isNeutral: true },
-        { h: 36,  s: 26, l: 74, name: 'Warm Sand/Khaki', sectorId: 'neutral', isNeutral: true },
-        { h: 21,  s: 31, l: 17, name: 'Espresso Brown',  sectorId: 'neutral', isNeutral: true },
-        { h: 30,  s: 8,  l: 20, name: 'Warm Charcoal',   sectorId: 'neutral', isNeutral: true },
-        { h: 214, s: 42, l: 20, name: 'Deep Navy',       sectorId: 'neutral', isNeutral: true }
-      ];
-
-      return [...pool, ...neutrals];
+      if (!skipRender && state.profile) {
+        renderOutfitBuilder();
+        renderHarmonyWheel();
+        updateMannequinAndEvaluation();
+      }
     }
 
-    /**
-     * Scores a candidate swatch for `targetSlot` ('jacket' | 'tee' | 'pants')
-     * given any currently LOCKED garments in the other two slots.
-     */
-    function scoreCandidateForSlot(cand, targetSlot) {
-      const candLab = hslToLab(cand.h, cand.s, cand.l);
-      let score = 85;
-      const reasons = [];
+    function saveCapsuleToStorage() {
+      try {
+        localStorage.setItem(CAPSULE_STORAGE_KEY, JSON.stringify(state.capsule));
+      } catch (e) {}
+    }
 
-      // Rule A: Inner Tee sits right under the chin — penalize high chroma bounce bleed
-      if (targetSlot === 'tee') {
-        if (candLab.chroma <= 22) {
-          score += 12;
-          reasons.push('Zero-bleed chin tone');
-        } else if (candLab.chroma > 42) {
-          score -= 22;
-          reasons.push('Higher chin bounce');
+    function loadCapsuleFromStorage() {
+      try {
+        const raw = localStorage.getItem(CAPSULE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) state.capsule = parsed;
+        }
+      } catch (e) {}
+    }
+
+    function generateCandidateSwatchesForSlot(slotDef) {
+      const p = state.profile;
+      const arch = ARCHETYPES[state.archetypeId];
+      if (!p) return [];
+
+      const base = p.anchorHueHSL;
+      const oliveH = wrapHue(base + 62);
+      const forestH = wrapHue(base + 78);
+      const terraH = wrapHue(base - 14);
+      const burgH = wrapHue(base - 32);
+      const petrolH = wrapHue(base + 178);
+      const navyH = 215;
+
+      let pool = [
+        { name: 'Warm Ecru', h: 38, s: 32, l: 87 },
+        { name: 'Soft Ivory', h: 40, s: 26, l: 91 },
+        { name: 'Warm Stone', h: 35, s: 24, l: 70 },
+        { name: 'Sand Khaki', h: 36, s: 28, l: 58 },
+        { name: 'Olive Green', h: oliveH, s: 33, l: 26 },
+        { name: 'Deep Forest', h: forestH, s: 32, l: 20 },
+        { name: 'Terracotta', h: terraH, s: 44, l: 31 },
+        { name: 'Rust Umber', h: wrapHue(base - 6), s: 42, l: 27 },
+        { name: 'Deep Burgundy', h: burgH, s: 44, l: 23 },
+        { name: 'Deep Petrol', h: petrolH, s: 40, l: 23 },
+        { name: 'Midnight Navy', h: navyH, s: 38, l: 19 },
+        { name: 'Slate Teal', h: wrapHue(base + 166), s: 34, l: 30 },
+        { name: 'Espresso Brown', h: 21, s: 31, l: 17 },
+        { name: 'Warm Charcoal', h: 30, s: 8, l: 22 }
+      ];
+
+      if (arch.id === 'bizFormal') {
+        if (slotDef.key === 'suit') {
+          pool = [
+            { name: 'Midnight Navy Suit', h: 215, s: 36, l: 17 },
+            { name: 'Warm Charcoal Suit', h: 30, s: 8, l: 20 },
+            { name: 'Deep Espresso Suit', h: 21, s: 30, l: 16 },
+            { name: 'Dark Forest Suit', h: forestH, s: 28, l: 17 }
+          ];
+        } else if (slotDef.key === 'shirt') {
+          pool = [
+            { name: 'Warm Ivory Shirt', h: 40, s: 26, l: 91 },
+            { name: 'Soft Ecru Shirt', h: 38, s: 30, l: 88 },
+            { name: 'Pale Champagne Shirt', h: 36, s: 28, l: 85 },
+            { name: 'Muted Ice Blue Shirt', h: 206, s: 24, l: 86 }
+          ];
+        } else if (slotDef.key === 'tie') {
+          pool = [
+            { name: 'Burgundy Silk Tie', h: burgH, s: 46, l: 24 },
+            { name: 'Terracotta Tie', h: terraH, s: 44, l: 29 },
+            { name: 'Deep Petrol Tie', h: petrolH, s: 40, l: 22 },
+            { name: 'Forest Knit Tie', h: forestH, s: 34, l: 20 },
+            { name: 'Espresso Silk Tie', h: 21, s: 32, l: 18 }
+          ];
         }
       }
 
-      // Check constraints against every OTHER locked slot
-      ['jacket', 'tee', 'pants'].forEach(otherSlot => {
-        if (otherSlot === targetSlot) return;
-        const other = state.outfit[otherSlot];
-        if (!other.locked) return;
+      const lockedPeers = arch.slots
+        .filter(s => s.key !== slotDef.key && state.outfitSlots[s.key]?.locked)
+        .map(s => ({ key: s.key, item: state.outfitSlots[s.key], lab: hslToLab(state.outfitSlots[s.key].h, state.outfitSlots[s.key].s, state.outfitSlots[s.key].l) }));
 
-        const otherLab = hslToLab(other.h, other.s, other.l);
-        const lumDiff = Math.abs(candLab.L - otherLab.L);
-        const hueDiff = angularDistance(cand.h, other.h);
+      return pool.map(cand => {
+        const lab = hslToLab(cand.h, cand.s, cand.l);
+        const harm = evaluateColorHarmony(cand.h, cand.s, cand.l);
+        let score = harm.ok ? 84 : 45;
+        let compatible = harm.ok;
 
-        // Rule B: Jacket vs. Inner Tee needs clean Lightness Separation (ΔL* >= 18)
-        if ((targetSlot === 'jacket' && otherSlot === 'tee') || (targetSlot === 'tee' && otherSlot === 'jacket')) {
-          if (lumDiff < 16) {
-            score -= 35;
-            reasons.push('Too close in brightness to collar');
-          } else if (lumDiff >= 26) {
-            score += 12;
-            reasons.push('Crisp frame contrast');
-          }
+        if (lab.chroma > arch.maxChroma) {
+          score -= 18;
+          compatible = false;
         }
 
-        // Rule C: Jacket vs. Pants separation (avoid unintentional identical block unless tonal)
-        if ((targetSlot === 'jacket' && otherSlot === 'pants') || (targetSlot === 'pants' && otherSlot === 'jacket')) {
-          if (lumDiff < 12 && hueDiff < 18 && !cand.isNeutral) {
-            score -= 28;
-            reasons.push('Matches jacket too closely');
-          } else if (lumDiff >= 14 || hueDiff >= 35) {
+        // Chin-zone bounce penalty for tops/shirts/dresses
+        const isChinPiece = ['top', 'inner', 'onepiece', 'shirt'].includes(slotDef.key);
+        if (isChinPiece && lab.chroma > 46) {
+          score -= 14;
+        }
+
+        // Bidirectional peer constraints
+        lockedPeers.forEach(peer => {
+          const dL = Math.abs(lab.L - peer.lab.L);
+          const dHue = angularDistance(cand.h, peer.item.h);
+          if (dL < 14) {
+            score -= 22;
+            compatible = false;
+          } else if (dL >= 20) {
             score += 8;
           }
-        }
-
-        // Rule D: 2-Sector Rule — avoid stacking 3 totally different chromatic hues
-        const thirdSlot = ['jacket', 'tee', 'pants'].find(k => k !== targetSlot && k !== otherSlot);
-        const third = state.outfit[thirdSlot];
-        if (third && third.locked && !cand.isNeutral) {
-          const otherIsChromatic = other.s >= 18;
-          const thirdIsChromatic = third.s >= 18;
-          if (otherIsChromatic && thirdIsChromatic) {
-            const distToOther = angularDistance(cand.h, other.h);
-            const distToThird = angularDistance(cand.h, third.h);
-            if (distToOther > 28 && distToThird > 28) {
-              score -= 30;
-              reasons.push('3rd competing hue');
-            }
+          if (dHue >= 35 && dHue <= 180) {
+            score += 6;
           }
-        }
-      });
+        });
 
-      score = Math.max(10, Math.min(99, score));
-      return {
-        ...cand,
-        lab: candLab,
-        score,
-        compatible: score >= 62,
-        tag: reasons[0] || (cand.isNeutral ? 'Safe Neutral' : 'Harmonic Match')
-      };
+        score = Math.max(25, Math.min(99, score));
+        return {
+          ...cand,
+          hex: lab.hex,
+          score,
+          compatible
+        };
+      }).sort((a, b) => b.score - a.score);
     }
 
-    function assignGarmentToSlot(slot, garmentObj) {
-      state.outfit[slot] = { ...garmentObj };
+    function assignGarmentToSlot(slotKey, itemObj) {
+      if (!state.outfitSlots[slotKey]) return;
+      state.outfitSlots[slotKey] = { ...itemObj };
       renderOutfitBuilder();
-      renderHarmonyWheel();
+      updateWheelMarker();
       updateMannequinAndEvaluation();
     }
 
     function autoCompleteUnlockedSlots() {
-      const order = ['jacket', 'tee', 'pants'];
-      order.forEach(slot => {
-        if (state.outfit[slot].locked) return;
-        const pool = generateCandidatePool()
-          .map(c => scoreCandidateForSlot(c, slot))
-          .sort((a, b) => b.score - a.score);
-        if (pool.length > 0) {
-          const best = pool[0];
-          state.outfit[slot] = {
-            h: best.h,
-            s: best.s,
-            l: best.l,
-            name: best.name,
-            locked: false
-          };
+      const arch = ARCHETYPES[state.archetypeId];
+      arch.slots.forEach(sDef => {
+        if (!state.outfitSlots[sDef.key]?.locked) {
+          const candidates = generateCandidateSwatchesForSlot(sDef);
+          const best = candidates.find(c => c.compatible) || candidates[0];
+          if (best) {
+            state.outfitSlots[sDef.key] = {
+              h: best.h,
+              s: best.s,
+              l: best.l,
+              name: best.name,
+              locked: false
+            };
+          }
         }
       });
       renderOutfitBuilder();
-      renderHarmonyWheel();
+      updateWheelMarker();
       updateMannequinAndEvaluation();
-      showToast('Auto-completed unlocked slots with highest-harmony matches!');
+      showToast('Auto-completed unlocked slots with highest perceptual matches!');
     }
 
     function renderOutfitBuilder() {
-      const slotNames = {
-        jacket: '1. Jacket / Overshirt',
-        tee: '2. Inner Tee (Collar)',
-        pants: '3. Pants / Trousers'
-      };
+      const arch = ARCHETYPES[state.archetypeId];
+      const container = document.getElementById('dynamicSlotsContainer');
+      container.className = `slot-grid cols-${arch.slots.length}`;
+      container.innerHTML = '';
 
-      // Update the 3 top slot cards
-      ['jacket', 'tee', 'pants'].forEach(slot => {
-        const item = state.outfit[slot];
+      arch.slots.forEach(sDef => {
+        const item = state.outfitSlots[sDef.key] || sDef.defaultItem;
         const hex = hslToHex(item.h, item.s, item.l);
-        const lab = hslToLab(item.h, item.s, item.l);
-        const isDarkText = lab.L > 62;
+        const isActive = state.activeSlotKey === sDef.key;
 
-        const card = document.getElementById(`slotCard-${slot}`);
-        card.classList.toggle('active-target', state.activeOutfitSlot === slot);
-        card.classList.toggle('locked', item.locked);
+        const card = document.createElement('div');
+        card.className = `slot-card ${isActive ? 'active-target' : ''} ${item.locked ? 'locked' : ''}`;
+        card.innerHTML = `
+          <div class="slot-head">
+            <span class="slot-role">${sDef.role}</span>
+            <button type="button" class="btn-sm lock-toggle-btn" style="padding:2px 7px; font-size:0.62rem;">
+              ${item.locked ? 'Locked' : 'Unlocked'}
+            </button>
+          </div>
+          <div class="slot-swatch-preview" style="background:${hex};">
+            <span class="mono" style="font-size:0.66rem; background:rgba(0,0,0,0.65); color:#fff; padding:2px 6px; border-radius:6px;">${hex}</span>
+          </div>
+          <div class="slot-title">${item.name}</div>
+          <div class="slot-meta mono">H ${item.h}&deg; &bull; S ${item.s}% &bull; L ${item.l}%</div>
+        `;
 
-        const preview = document.getElementById(`slotPreview-${slot}`);
-        preview.style.backgroundColor = hex;
+        card.addEventListener('click', e => {
+          if (e.target.closest('.lock-toggle-btn')) return;
+          state.activeSlotKey = sDef.key;
+          renderOutfitBuilder();
+          updateWheelMarker();
+        });
 
-        const hexEl = document.getElementById(`slotHex-${slot}`);
-        hexEl.textContent = hex;
-        hexEl.style.color = isDarkText ? '#111827' : '#ffffff';
+        card.querySelector('.lock-toggle-btn').addEventListener('click', () => {
+          state.outfitSlots[sDef.key].locked = !state.outfitSlots[sDef.key].locked;
+          renderOutfitBuilder();
+        });
 
-        const activeBadge = document.getElementById(`slotActiveBadge-${slot}`);
-        activeBadge.classList.toggle('hidden', state.activeOutfitSlot !== slot);
-
-        const lockBtn = card.querySelector('.lock-toggle-btn');
-        lockBtn.textContent = item.locked ? 'Locked' : 'Unlocked';
-        lockBtn.classList.toggle('btn-primary', item.locked);
-
-        document.getElementById(`slotName-${slot}`).textContent = item.name;
-        document.getElementById(`slotMetrics-${slot}`).textContent = `L* ${lab.L.toFixed(0)} • C* ${lab.chroma.toFixed(0)}`;
+        container.appendChild(card);
       });
 
-      // Update Shortlisted Swatches for currently selected slot
-      const targetSlot = state.activeOutfitSlot;
-      document.getElementById('activeSlotHeading').textContent = slotNames[targetSlot];
+      const activeSlotDef = arch.slots.find(s => s.key === state.activeSlotKey) || arch.slots[0];
+      document.getElementById('activeSlotHeading').textContent = activeSlotDef.role;
 
-      const lockedOthers = ['jacket', 'tee', 'pants']
-        .filter(s => s !== targetSlot && state.outfit[s].locked)
-        .map(s => `${state.outfit[s].name} (${s})`);
+      const lockedNames = arch.slots
+        .filter(s => s.key !== activeSlotDef.key && state.outfitSlots[s.key]?.locked)
+        .map(s => state.outfitSlots[s.key].name);
 
-      const ruleNote = document.getElementById('shortlistRuleNote');
-      if (lockedOthers.length > 0) {
-        ruleNote.innerHTML = `Filtered to harmonize with locked <strong>${lockedOthers.join(' & ')}</strong> (dimmed swatches clash in brightness or hue).`;
-      } else {
-        ruleNote.textContent = 'Tap any swatch to assign & lock this garment, automatically shortlisting the other two slots.';
-      }
+      document.getElementById('shortlistRuleNote').textContent = lockedNames.length > 0
+        ? `Filtered to harmonize with locked: ${lockedNames.join(' + ')} (ΔL* ≥ 14).`
+        : 'Tap any swatch to assign & lock this garment, automatically filtering the remaining slots.';
 
       const grid = document.getElementById('shortlistedSwatchesGrid');
       grid.innerHTML = '';
+      const candidates = generateCandidateSwatchesForSlot(activeSlotDef);
 
-      const scoredPool = generateCandidatePool()
-        .map(c => scoreCandidateForSlot(c, targetSlot))
-        .sort((a, b) => b.score - a.score);
-
-      scoredPool.forEach(cand => {
-        const isDarkText = cand.lab.L > 62;
-        const txtColor = isDarkText ? '#111827' : '#ffffff';
+      candidates.forEach(cand => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `swatch-btn ${cand.compatible ? '' : 'dimmed'}`;
-        btn.style.backgroundColor = cand.lab.hex;
+        btn.style.background = cand.hex;
+        const textColor = cand.l > 58 ? '#111827' : '#F9FAFB';
+        btn.style.color = textColor;
         btn.innerHTML = `
           <span class="score-tag mono">${cand.score}%</span>
-          <span class="mono" style="font-size:0.62rem; color:${txtColor}; opacity:0.85;">${cand.lab.hex}</span>
-          <span style="font-size:0.72rem; font-weight:800; color:${txtColor}; line-height:1.15;">${cand.name}</span>
-          <span style="font-size:0.6rem; color:${txtColor}; opacity:0.8;">${cand.tag}</span>
+          <span style="font-size:0.72rem; font-weight:800; padding-right:34px; line-height:1.2;">${cand.name}</span>
+          <span class="mono" style="font-size:0.62rem; opacity:0.85;">${cand.hex}</span>
         `;
         btn.addEventListener('click', () => {
-          assignGarmentToSlot(targetSlot, {
+          assignGarmentToSlot(activeSlotDef.key, {
             h: cand.h,
             s: cand.s,
             l: cand.l,
             name: cand.name,
             locked: true
           });
-
-          // Automatically advance focus to the next unlocked slot for fast outfit building
-          const nextUnlocked = ['jacket', 'tee', 'pants'].find(s => !state.outfit[s].locked);
-          if (nextUnlocked) {
-            state.activeOutfitSlot = nextUnlocked;
-            renderOutfitBuilder();
-            renderHarmonyWheel();
-          }
         });
         grid.appendChild(btn);
       });
     }
 
-    // --- 8. Jewelry / Watch Metal Scoring (Gold vs. Silver vs. Champagne vs. Gunmetal) ---
+    // --- 8. Jewelry & Watch Metal Scorer ---
     const METALS = [
-      {
-        id: 'gold',
-        name: 'Warm Yellow Gold',
-        sub: '14k–18k Brass / Gold',
-        stops: ['#FDE68A', '#D97706', '#92400E'],
-        evalFn: p => (p.hueAngle >= 54 ? 97 : p.hueAngle >= 48 ? 82 : 58),
-        noteWarm: 'Top pick: echoes golden-olive warmth.',
-        noteCool: 'Can look overly yellow against cool skin.'
-      },
-      {
-        id: 'champagne',
-        name: 'Champagne / Two-Tone',
-        sub: 'Soft Gold + Steel Mix',
-        stops: ['#F3E8D2', '#C5B393', '#78716C'],
-        evalFn: p => (p.hueAngle >= 48 && p.hueAngle <= 64 ? 95 : 86),
-        noteWarm: 'Ideal bridge metal when tanning or fading.',
-        noteCool: 'Balanced neutral sheen for mixed outfits.'
-      },
-      {
-        id: 'silver',
-        name: 'Brushed Silver / Steel',
-        sub: 'Sterling / Stainless',
-        stops: ['#F8FAFC', '#CBD5E1', '#64748B'],
-        evalFn: p => (p.hueAngle < 50 ? 96 : p.deltaL >= 42 ? 78 : 64),
-        noteWarm: 'Works best in brushed finish with navy/ecru.',
-        noteCool: 'Top pick: crisp harmony with cool undertones.'
-      },
-      {
-        id: 'gunmetal',
-        name: 'Gunmetal / Titanium',
-        sub: 'Dark Brushed Gray',
-        stops: ['#94A3B8', '#475569', '#1E293B'],
-        evalFn: p => (p.deltaL >= 40 ? 89 : 72),
-        noteWarm: 'Great sporty alternative matching dark hair/eyes.',
-        noteCool: 'Sleek low-glare match for dark contrast.'
-      }
+      { id: 'gold', name: 'Warm Yellow Gold', stops: ['#F6E27A', '#D4AF37', '#996515'], desc: '14k–18k warm gold & brass' },
+      { id: 'champagne', name: 'Champagne / Two-Tone', stops: ['#F3E5C2', '#C9B38C', '#7D7468'], desc: 'Soft gold + brushed steel' },
+      { id: 'silver', name: 'Brushed Silver / Steel', stops: ['#F3F4F6', '#9CA3AF', '#4B5563'], desc: 'Sterling silver & stainless' },
+      { id: 'gunmetal', name: 'Gunmetal / Titanium', stops: ['#6B7280', '#374151', '#111827'], desc: 'Dark brushed titanium' }
     ];
 
     function renderJewelryMetals() {
       const p = state.profile;
+      if (!p) return;
+
+      const scores = {
+        gold: p.hueAngle >= 55 ? 96 : 74,
+        champagne: (p.hueAngle >= 50 && p.hueAngle <= 64) ? 94 : 84,
+        silver: p.hueAngle < 52 ? 95 : 68,
+        gunmetal: p.deltaL >= 40 ? 90 : 76
+      };
+
+      if (!state.userPickedMetal) {
+        state.selectedMetal = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+      }
+
       const grid = document.getElementById('metalGrid');
       grid.innerHTML = '';
 
-      const scored = METALS.map(m => ({ ...m, score: m.evalFn(p) })).sort((a, b) => b.score - a.score);
-      const topId = scored[0].id;
-
-      // Auto-select top recommended metal on first load if user hasn't manually changed
-      if (!state.userPickedMetal) {
-        state.selectedMetal = topId;
-      }
-
-      scored.forEach(m => {
+      METALS.forEach(m => {
+        const sc = scores[m.id];
         const isSel = state.selectedMetal === m.id;
-        const isTop = m.id === topId;
         const card = document.createElement('button');
         card.type = 'button';
         card.className = `metal-card ${isSel ? 'selected' : ''}`;
         card.innerHTML = `
           <div style="display:flex; width:100%; justify-content:space-between; align-items:center; margin-bottom:6px;">
-            <span class="metal-disc" style="background: linear-gradient(135deg, ${m.stops[0]}, ${m.stops[1]}, ${m.stops[2]});"></span>
-            ${isTop ? '<span class="rec-pill">Best Match</span>' : `<span class="mono" style="font-size:0.65rem; color:var(--muted);">${m.score}%</span>`}
+            <span class="metal-disc" style="background:linear-gradient(135deg, ${m.stops[0]}, ${m.stops[1]}, ${m.stops[2]});"></span>
+            <span class="rec-pill mono">${sc}%</span>
           </div>
-          <div style="font-size:0.75rem; font-weight:800; color:#fff;">${m.name}</div>
-          <div style="font-size:0.65rem; color:var(--muted); margin-top:2px;">${m.sub}</div>
+          <div style="font-size:0.73rem; font-weight:800; color:#fff;">${m.name}</div>
+          <div style="font-size:0.63rem; color:var(--muted); margin-top:2px;">${m.desc}</div>
         `;
         card.addEventListener('click', () => {
           state.selectedMetal = m.id;
@@ -2596,103 +2910,293 @@
         });
         grid.appendChild(card);
       });
+
+      const activeMetalObj = METALS.find(m => m.id === state.selectedMetal) || METALS[0];
+      document.getElementById('capMetalSummary').textContent = activeMetalObj.name;
+      document.getElementById('jewelryVerdictText').textContent =
+        `${activeMetalObj.name} (${scores[activeMetalObj.id]}% match) complements your h* ${p.hueAngle.toFixed(1)}° undertone and ΔL* ${p.deltaL.toFixed(0)} contrast.`;
     }
 
-    // --- 9. Live Mannequin Renderer, Jawline Bleed & Outfit Evaluation ---
+    // --- 9. Live Multi-Archetype Mannequin & Jawline Bleed Evaluation ---
     function updateMannequinAndEvaluation() {
-      if (!state.profile) return;
       const p = state.profile;
-      const { eye, skin, hair } = p.cal;
-      const activeHairHex = state.previewHairHex || hair.hex;
+      if (!p) return;
 
-      // Tan Fade L* shift on skin
-      const baseLab = rgbToLab(skin.r, skin.g, skin.b);
-      const shiftedL = Math.max(24, Math.min(86, baseLab.L + state.tanFadeL));
-      const topFaceRgb = labToRgb(shiftedL, baseLab.a, baseLab.b);
-      const topFaceHex = rgbToHex(topFaceRgb.r, topFaceRgb.g, topFaceRgb.b);
+      // Apply Tan Fade L* shift while locking skin hue & chroma
+      const adjSkinLab = {
+        L: Math.max(22, Math.min(86, p.skinLab.L + state.tanFadeL)),
+        a: p.skinLab.a,
+        b: p.skinLab.b
+      };
+      const adjSkinRgb = labToRgb(adjSkinLab.L, adjSkinLab.a, adjSkinLab.b);
+      const skinHex = rgbToHex(adjSkinRgb.r, adjSkinRgb.g, adjSkinRgb.b);
+      const neckRgb = labToRgb(Math.max(16, adjSkinLab.L - 7), adjSkinLab.a, adjSkinLab.b);
+      const neckHex = rgbToHex(neckRgb.r, neckRgb.g, neckRgb.b);
 
-      // Inner Tee sits directly under the chin -> primary driver of Jawline Reflectance Bleed
-      const tee = state.outfit.tee;
-      const teeLab = hslToLab(tee.h, tee.s, tee.l);
-      const bleedStrength = Math.min(0.26, Math.max(0.02, (teeLab.chroma / 100) * 0.32));
+      const hairHex = state.previewHairHex || p.cal.hair.hex;
+      const eyeHex = p.cal.eye.hex;
 
-      const jawRgb = labToRgb(
-        shiftedL - 2.5 + (teeLab.L - 50) * 0.04,
-        baseLab.a + (teeLab.a - baseLab.a) * bleedStrength,
-        baseLab.b + (teeLab.b - baseLab.b) * bleedStrength
-      );
-      const jawHex = rgbToHex(jawRgb.r, jawRgb.g, jawRgb.b);
+      document.getElementById('avHairBack').setAttribute('fill', hairHex);
+      document.getElementById('avHairFront').setAttribute('fill', hairHex);
+      document.getElementById('avBrows').setAttribute('stroke', hairHex);
+      document.getElementById('avEyeL').setAttribute('fill', eyeHex);
+      document.getElementById('avEyeR').setAttribute('fill', eyeHex);
+      document.getElementById('avNeck').setAttribute('fill', neckHex);
+      document.getElementById('avHandL').setAttribute('fill', skinHex);
+      document.getElementById('avHandR').setAttribute('fill', skinHex);
 
-      const neckRgb = labToRgb(
-        shiftedL - 5,
-        baseLab.a + (teeLab.a - baseLab.a) * (bleedStrength * 1.15),
-        baseLab.b + (teeLab.b - baseLab.b) * (bleedStrength * 1.15)
-      );
-
-      document.getElementById('skinStopTop').setAttribute('stop-color', topFaceHex);
-      document.getElementById('skinStopJaw').setAttribute('stop-color', jawHex);
-      document.getElementById('avNeck').setAttribute('fill', rgbToHex(neckRgb.r, neckRgb.g, neckRgb.b));
-      document.getElementById('avHandL').setAttribute('fill', topFaceHex);
-      document.getElementById('avHandR').setAttribute('fill', topFaceHex);
-
-      document.getElementById('avHairBack').setAttribute('fill', activeHairHex);
-      document.getElementById('avHairFront').setAttribute('fill', activeHairHex);
-      document.getElementById('avBrows').setAttribute('stroke', hair.hex);
-      document.getElementById('avEyeL').setAttribute('fill', eye.hex);
-      document.getElementById('avEyeR').setAttribute('fill', eye.hex);
-
-      // Render Jacket, Inner Tee, Pants
-      const jacketHex = hslToHex(state.outfit.jacket.h, state.outfit.jacket.s, state.outfit.jacket.l);
-      const teeHex = hslToHex(tee.h, tee.s, tee.l);
-      const pantsHex = hslToHex(state.outfit.pants.h, state.outfit.pants.s, state.outfit.pants.l);
-
-      document.getElementById('avJacketL').setAttribute('fill', jacketHex);
-      document.getElementById('avJacketR').setAttribute('fill', jacketHex);
-      document.getElementById('avSleeves').setAttribute('fill', jacketHex);
-      document.getElementById('avTee').setAttribute('fill', teeHex);
-      document.getElementById('avPants').setAttribute('fill', pantsHex);
-
-      // Render Jewelry Metal Gradient
+      // Metal gradient stops
       const metalObj = METALS.find(m => m.id === state.selectedMetal) || METALS[0];
       document.getElementById('metalStop1').setAttribute('stop-color', metalObj.stops[0]);
       document.getElementById('metalStop2').setAttribute('stop-color', metalObj.stops[1]);
       document.getElementById('metalStop3').setAttribute('stop-color', metalObj.stops[2]);
 
-      // Jawline Bleed Indicator
+      // Toggle SVG Archetype Groups
+      const archId = state.archetypeId;
+      document.getElementById('svgGroupTwoPiece').classList.toggle('hidden', archId !== 'twoPiece');
+      document.getElementById('svgGroupLayered').classList.toggle('hidden', !(archId === 'threePiece' || archId === 'bizCasual'));
+      document.getElementById('svgGroupDress').classList.toggle('hidden', archId !== 'dress');
+      document.getElementById('svgGroupFormal').classList.toggle('hidden', archId !== 'bizFormal');
+
+      let chinGarment = null;
+      let secondaryGarment = null;
+
+      if (archId === 'twoPiece') {
+        const top = state.outfitSlots.top;
+        const bot = state.outfitSlots.bottom;
+        const topHex = hslToHex(top.h, top.s, top.l);
+        const botHex = hslToHex(bot.h, bot.s, bot.l);
+        document.getElementById('tpShirt').setAttribute('fill', topHex);
+        document.getElementById('tpPants').setAttribute('fill', botHex);
+        document.getElementById('tpArmL').setAttribute('fill', skinHex);
+        document.getElementById('tpArmR').setAttribute('fill', skinHex);
+        chinGarment = top;
+        secondaryGarment = bot;
+      } else if (archId === 'threePiece' || archId === 'bizCasual') {
+        const layer = state.outfitSlots.layer;
+        const inner = state.outfitSlots.inner;
+        const bot = state.outfitSlots.bottom;
+        const layerHex = hslToHex(layer.h, layer.s, layer.l);
+        const innerHex = hslToHex(inner.h, inner.s, inner.l);
+        const botHex = hslToHex(bot.h, bot.s, bot.l);
+        document.getElementById('lySleeves').setAttribute('fill', layerHex);
+        document.getElementById('lyJacketL').setAttribute('fill', layerHex);
+        document.getElementById('lyJacketR').setAttribute('fill', layerHex);
+        document.getElementById('lyInner').setAttribute('fill', innerHex);
+        document.getElementById('lyPants').setAttribute('fill', botHex);
+        document.getElementById('lyCollar').classList.toggle('hidden', archId !== 'bizCasual');
+        chinGarment = inner;
+        secondaryGarment = layer;
+      } else if (archId === 'dress') {
+        const dress = state.outfitSlots.onepiece;
+        const acc = state.outfitSlots.accent;
+        const dressHex = hslToHex(dress.h, dress.s, dress.l);
+        const accHex = hslToHex(acc.h, acc.s, acc.l);
+        document.getElementById('drDress').setAttribute('fill', dressHex);
+        document.getElementById('drBag').setAttribute('fill', accHex);
+        document.getElementById('drShoes').setAttribute('fill', accHex);
+        document.getElementById('drLegs').setAttribute('fill', skinHex);
+        document.getElementById('drArms').setAttribute('fill', skinHex);
+        chinGarment = dress;
+        secondaryGarment = acc;
+      } else if (archId === 'bizFormal') {
+        const suit = state.outfitSlots.suit;
+        const shirt = state.outfitSlots.shirt;
+        const tie = state.outfitSlots.tie;
+        const suitHex = hslToHex(suit.h, suit.s, suit.l);
+        const shirtHex = hslToHex(shirt.h, shirt.s, shirt.l);
+        const tieHex = hslToHex(tie.h, tie.s, tie.l);
+        document.getElementById('fmTrousers').setAttribute('fill', suitHex);
+        document.getElementById('fmSleeves').setAttribute('fill', suitHex);
+        document.getElementById('fmJacketL').setAttribute('fill', suitHex);
+        document.getElementById('fmJacketR').setAttribute('fill', suitHex);
+        document.getElementById('fmShirt').setAttribute('fill', shirtHex);
+        document.getElementById('fmTie').setAttribute('fill', tieHex);
+        document.getElementById('fmPocketSq').setAttribute('fill', tieHex);
+        chinGarment = shirt;
+        secondaryGarment = suit;
+      }
+
+      // Compute Jawline Reflectance Bleed from chin-adjacent garment
+      const chinLab = hslToLab(chinGarment.h, chinGarment.s, chinGarment.l);
+      const secLab = hslToLab(secondaryGarment.h, secondaryGarment.s, secondaryGarment.l);
+      const bleedStrength = Math.min(0.24, (chinLab.chroma / 100) * 0.22);
+      const jawRgb = labToRgb(
+        adjSkinLab.L - 2,
+        adjSkinLab.a + (chinLab.a - adjSkinLab.a) * bleedStrength,
+        adjSkinLab.b + (chinLab.b - adjSkinLab.b) * bleedStrength
+      );
+
+      document.getElementById('skinStopTop').setAttribute('stop-color', skinHex);
+      document.getElementById('skinStopJaw').setAttribute('stop-color', rgbToHex(jawRgb.r, jawRgb.g, jawRgb.b));
+
       const bleedPill = document.getElementById('bleedStatusPill');
-      if (teeLab.chroma > 48) {
-        bleedPill.textContent = `Jaw Bleed (Tee): High (${Math.round(bleedStrength * 100)}% Tint)`;
+      if (chinLab.chroma > 54) {
+        bleedPill.textContent = `Jaw Bleed: High Bounce (C* ${Math.round(chinLab.chroma)})`;
         bleedPill.style.color = '#fda4af';
+      } else if (chinLab.chroma > 36) {
+        bleedPill.textContent = `Jaw Bleed: Subtle Warmth (C* ${Math.round(chinLab.chroma)})`;
+        bleedPill.style.color = '#fcd34d';
       } else {
-        bleedPill.textContent = `Jaw Bleed (Tee): Low (${Math.round(bleedStrength * 100)}% Clean)`;
+        bleedPill.textContent = `Jaw Bleed: Low & Clean (C* ${Math.round(chinLab.chroma)})`;
         bleedPill.style.color = '#6ee7b7';
       }
 
-      // Compute Overall 3-Piece Outfit Harmony Score & Explanation
-      const jLab = hslToLab(state.outfit.jacket.h, state.outfit.jacket.s, state.outfit.jacket.l);
-      const pLab = hslToLab(state.outfit.pants.h, state.outfit.pants.s, state.outfit.pants.l);
-      const collarDeltaL = Math.abs(jLab.L - teeLab.L);
+      const dL = Math.abs(chinLab.L - secLab.L);
+      const chinHarm = evaluateColorHarmony(chinGarment.h, chinGarment.s, chinGarment.l);
+      let overallScore = chinHarm.ok ? 90 : 68;
+      if (dL >= 18) overallScore += 6;
+      if (chinLab.chroma <= 46) overallScore += 3;
+      overallScore = Math.min(99, overallScore);
 
-      let totalScore = 92;
-      if (collarDeltaL < 16) totalScore -= 18;
-      if (teeLab.chroma > 48) totalScore -= 14;
-      if (Math.abs(jLab.L - pLab.L) < 10 && angularDistance(state.outfit.jacket.h, state.outfit.pants.h) < 15) totalScore -= 10;
-
-      const scoreBadge = document.getElementById('outfitScoreBadge');
-      scoreBadge.textContent = `Outfit Harmony: ${Math.max(55, totalScore)}% Match`;
-
+      document.getElementById('outfitScoreBadge').textContent = `Outfit Harmony: ${overallScore}% Match`;
       document.getElementById('outfitHeadline').textContent =
-        collarDeltaL >= 22 ? 'Crisp Collar Framing & Balanced Contrast' : 'Soft Tonal Layering';
-
-      document.getElementById('outfitExplanation').innerHTML =
-        `Your <strong>${tee.name}</strong> sits at the neckline (${teeLab.chroma <= 24 ? 'zero chin color bleed' : 'warm glow'}), framed by <strong>${state.outfit.jacket.name}</strong> (&Delta;L* ${collarDeltaL.toFixed(0)} collar separation) and grounded by <strong>${state.outfit.pants.name}</strong>.`;
-
-      const isWarmSkin = p.hueAngle >= 52;
-      document.getElementById('jewelryVerdictText').textContent =
-        `${metalObj.name}: ${isWarmSkin ? metalObj.noteWarm : metalObj.noteCool}`;
+        dL >= 16 ? 'Clean Lightness Separation & Balanced Contrast' : 'Low Top/Bottom Contrast — Consider Darker/Lighter Pairing';
+      document.getElementById('outfitExplanation').textContent =
+        `Your chin-zone piece (${chinGarment.name}) sits at C* ${Math.round(chinLab.chroma)} with ΔL* ${Math.round(dL)} separation from your secondary piece, keeping facial tone steady across tan shifts.`;
     }
 
-    // --- 10. Hair Color Recommendations ---
+    function addPieceToCapsule(category, name, h, s, l) {
+      const hex = hslToHex(h, s, l);
+      const exists = state.capsule.some(item => item.category === category && item.hex === hex && item.name === name);
+      if (exists) return false;
+      state.capsule.push({
+        id: 'cap_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        category,
+        name,
+        h, s, l,
+        hex
+      });
+      return true;
+    }
+
+    function saveCurrentOutfitToCapsule() {
+      const arch = ARCHETYPES[state.archetypeId];
+      let addedCount = 0;
+      arch.slots.forEach(sDef => {
+        const item = state.outfitSlots[sDef.key];
+        if (item && addPieceToCapsule(sDef.capCat, item.name, item.h, item.s, item.l)) {
+          addedCount++;
+        }
+      });
+      saveCapsuleToStorage();
+      renderCapsuleBoard();
+      showToast(addedCount > 0 ? `Saved ${addedCount} new piece(s) to My Capsule!` : 'These exact pieces are already in your Capsule.');
+    }
+
+    function seedRecommendedStarterCapsule() {
+      if (!state.profile) return;
+      const base = state.profile.anchorHueHSL;
+      const oliveH = wrapHue(base + 62);
+      const terraH = wrapHue(base - 14);
+      const navyH  = wrapHue(base + 180);
+
+      const starters = [
+        { category: 'tops',    name: 'Warm Ecru Crew Tee',      h: 38,     s: 34, l: 87 },
+        { category: 'tops',    name: 'Olive Cotton Polo',       h: oliveH, s: 34, l: 27 },
+        { category: 'tops',    name: 'Deep Petrol Linen Shirt', h: navyH,  s: 38, l: 24 },
+        { category: 'layers',  name: 'Forest Overshirt',        h: oliveH, s: 32, l: 21 },
+        { category: 'layers',  name: 'Midnight Navy Blazer',    h: 215,    s: 38, l: 18 },
+        { category: 'bottoms', name: 'Espresso Twill Chinos',   h: 21,     s: 31, l: 17 },
+        { category: 'bottoms', name: 'Warm Stone Trousers',     h: 36,     s: 26, l: 74 },
+        { category: 'accents', name: 'Terracotta Silk Tie/Bag', h: terraH, s: 44, l: 28 }
+      ];
+
+      let added = 0;
+      starters.forEach(st => {
+        if (addPieceToCapsule(st.category, st.name, st.h, st.s, st.l)) added++;
+      });
+      saveCapsuleToStorage();
+      renderCapsuleBoard();
+      showToast(added > 0 ? `Added ${added} calibrated capsule staples!` : 'Starter capsule pieces are already loaded.');
+    }
+
+    function renderCapsuleBoard() {
+      const cats = ['tops', 'layers', 'bottoms', 'accents'];
+      const grouped = { tops: [], layers: [], bottoms: [], accents: [] };
+
+      state.capsule.forEach(item => {
+        if (grouped[item.category]) grouped[item.category].push(item);
+      });
+
+      cats.forEach(cat => {
+        document.getElementById(`capCount-${cat}`).textContent = grouped[cat].length;
+        const listEl = document.getElementById(`capList-${cat}`);
+        listEl.innerHTML = '';
+
+        if (grouped[cat].length === 0) {
+          listEl.innerHTML = `<div style="font-size:0.7rem; color:var(--muted); padding:8px; border:1px dashed var(--border); border-radius:9px; text-align:center;">No pieces saved yet</div>`;
+          return;
+        }
+
+        grouped[cat].forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'cap-item';
+          row.innerHTML = `
+            <div class="cap-item-info">
+              <span class="swatch-dot" style="width:18px; height:18px; background:${item.hex};"></span>
+              <div class="cap-item-text">
+                <div class="cap-item-name" title="${item.name}">${item.name}</div>
+                <div class="cap-item-sub mono">${item.hex}</div>
+              </div>
+            </div>
+            <div class="cap-item-actions">
+              <button type="button" class="btn-sm try-cap-btn" title="Try on mannequin">Try</button>
+              <button type="button" class="btn-sm del-cap-btn" title="Remove" style="color:#fda4af;">&times;</button>
+            </div>
+          `;
+
+          row.querySelector('.try-cap-btn').addEventListener('click', () => {
+            const arch = ARCHETYPES[state.archetypeId];
+            const matchingSlot = arch.slots.find(s => s.capCat === item.category) || arch.slots[0];
+            state.activeSlotKey = matchingSlot.key;
+            assignGarmentToSlot(matchingSlot.key, {
+              h: item.h, s: item.s, l: item.l, name: item.name, locked: true
+            });
+            showToast(`Applied ${item.name} to ${matchingSlot.role}!`);
+          });
+
+          row.querySelector('.del-cap-btn').addEventListener('click', () => {
+            state.capsule = state.capsule.filter(c => c.id !== item.id);
+            saveCapsuleToStorage();
+            renderCapsuleBoard();
+          });
+
+          listEl.appendChild(row);
+        });
+      });
+
+      // Calculate Mix-and-Match Combinations & Harmony Score
+      const tops = grouped.tops;
+      const bottoms = grouped.bottoms;
+      const layers = grouped.layers;
+
+      let validCombos = 0;
+      let totalPairs = 0;
+
+      if (tops.length > 0 && bottoms.length > 0) {
+        tops.forEach(t => {
+          const tLab = hslToLab(t.h, t.s, t.l);
+          bottoms.forEach(b => {
+            const bLab = hslToLab(b.h, b.s, b.l);
+            totalPairs++;
+            const dL = Math.abs(tLab.L - bLab.L);
+            if (dL >= 14) {
+              validCombos += (layers.length > 0 ? layers.length : 1);
+            }
+          });
+        });
+      } else if (bottoms.length > 0) {
+        validCombos = bottoms.length;
+      }
+
+      document.getElementById('capTotalPieces').textContent = state.capsule.length;
+      document.getElementById('capComboCount').textContent = validCombos;
+      document.getElementById('capHarmonyScore').textContent =
+        totalPairs > 0 ? `${Math.round((validCombos / (totalPairs * Math.max(1, layers.length))) * 100)}%` : '—';
+    }
+
+    // --- 11. Hair Color Recommendations ---
     function renderHairMatrix() {
       const grid = document.getElementById('hairGrid');
       const p = state.profile;
@@ -2732,7 +3236,7 @@
             <p style="font-size:0.73rem; color:var(--muted); margin-top:4px;">${opt.reason}</p>
           </div>
           <button type="button" class="${active ? 'btn-primary' : ''}" style="margin-top:12px; width:100%;">
-            ${active ? 'Active on Preview' : 'Preview on Avatar'}
+            ${active ? 'Active on Preview' : 'Preview on Mannequin'}
           </button>
         `;
         card.querySelector('button').addEventListener('click', () => {
@@ -2744,6 +3248,16 @@
       });
     }
 
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(successMsg);
+    }
+
     function showToast(msg) {
       const area = document.getElementById('toastArea');
       const el = document.createElement('div');
@@ -2751,11 +3265,13 @@
       el.innerHTML = `<span class="pulse-dot"></span><span>${msg}</span>`;
       area.innerHTML = '';
       area.appendChild(el);
-      setTimeout(() => el.remove(), 2600);
+      setTimeout(() => el.remove(), 2700);
     }
 
-    // --- 11. Event Bindings ---
+    // --- 12. Event Bindings ---
     window.addEventListener('DOMContentLoaded', () => {
+      loadCapsuleFromStorage();
+
       // Photo & Camera Inputs
       document.getElementById('photoInput').addEventListener('change', e => {
         if (e.target.files?.[0]) handleImageFile(e.target.files[0]);
@@ -2916,36 +3432,24 @@
       harmonyWheel.addEventListener('touchmove', e => { if (state.isDraggingWheel) handleWheelPointer(e); }, { passive: true });
       window.addEventListener('touchend', () => { state.isDraggingWheel = false; });
 
-      // Outfit Slot Selection & Lock Toggles
-      document.querySelectorAll('.slot-card').forEach(card => {
-        card.addEventListener('click', e => {
-          if (e.target.closest('.lock-toggle-btn')) return;
-          state.activeOutfitSlot = card.dataset.slot;
-          renderOutfitBuilder();
-          renderHarmonyWheel();
-        });
-      });
-
-      document.querySelectorAll('.lock-toggle-btn').forEach(btn => {
-        btn.addEventListener('click', e => {
-          e.stopPropagation();
-          const slot = btn.dataset.lock;
-          state.outfit[slot].locked = !state.outfit[slot].locked;
-          renderOutfitBuilder();
-        });
+      // Outfit Archetype Switcher
+      document.querySelectorAll('.arch-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchArchetype(btn.dataset.arch));
       });
 
       document.getElementById('autoCompleteBtn').addEventListener('click', autoCompleteUnlockedSlots);
 
       document.getElementById('clearLocksBtn').addEventListener('click', () => {
-        ['jacket', 'tee', 'pants'].forEach(s => { state.outfit[s].locked = false; });
+        Object.keys(state.outfitSlots).forEach(k => { state.outfitSlots[k].locked = false; });
         renderOutfitBuilder();
         showToast('All garment locks cleared.');
       });
 
+      document.getElementById('saveOutfitToCapsuleBtn').addEventListener('click', saveCurrentOutfitToCapsule);
+
       document.getElementById('slotCustomColorPicker').addEventListener('input', e => {
         const hsl = hexToHsl(e.target.value);
-        assignGarmentToSlot(state.activeOutfitSlot, {
+        assignGarmentToSlot(state.activeSlotKey, {
           h: hsl.h, s: hsl.s, l: hsl.l,
           name: `Custom (${e.target.value.toUpperCase()})`,
           locked: true
@@ -2964,18 +3468,55 @@
 
       // Copy Outfit Hexes
       document.getElementById('copyOutfitBtn').addEventListener('click', () => {
-        const jHex = hslToHex(state.outfit.jacket.h, state.outfit.jacket.s, state.outfit.jacket.l);
-        const tHex = hslToHex(state.outfit.tee.h, state.outfit.tee.s, state.outfit.tee.l);
-        const pHex = hslToHex(state.outfit.pants.h, state.outfit.pants.s, state.outfit.pants.l);
+        const arch = ARCHETYPES[state.archetypeId];
+        const parts = arch.slots.map(sDef => {
+          const item = state.outfitSlots[sDef.key];
+          return `${sDef.role}: ${item.name} (${hslToHex(item.h, item.s, item.l)})`;
+        });
         const metal = METALS.find(m => m.id === state.selectedMetal)?.name || 'Gold';
-        const summary = `Jacket: ${state.outfit.jacket.name} (${jHex}) | Inner Tee: ${state.outfit.tee.name} (${tHex}) | Pants: ${state.outfit.pants.name} (${pHex}) | Metal: ${metal}`;
-        const ta = document.createElement('textarea');
-        ta.value = summary;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast('Copied 3-piece outfit & metal hexes!');
+        copyTextFallback(`${arch.name} — ${parts.join(' | ')} | Metal: ${metal}`, 'Copied outfit & metal hexes!');
+      });
+
+      // Capsule Wardrobe Controls
+      document.getElementById('seedStarterCapsuleBtn').addEventListener('click', seedRecommendedStarterCapsule);
+
+      document.getElementById('exportCapsuleTextBtn').addEventListener('click', () => {
+        if (state.capsule.length === 0) {
+          showToast('Your Capsule Wardrobe is empty.');
+          return;
+        }
+        const lines = state.capsule.map(c => `[${c.category.toUpperCase()}] ${c.name} — ${c.hex}`);
+        copyTextFallback(`My CIELAB & Matsuda Capsule Wardrobe:\n${lines.join('\n')}`, 'Copied Capsule Wardrobe list to clipboard!');
+      });
+
+      document.getElementById('exportCapsuleJsonBtn').addEventListener('click', () => {
+        const payload = {
+          skinVector: state.profile ? {
+            ITA: Number(state.profile.itaDeg.toFixed(1)),
+            hueAngle: Number(state.profile.hueAngle.toFixed(1)),
+            chroma: Number(state.profile.skinChroma.toFixed(1)),
+            contrastDeltaL: Number(state.profile.deltaL.toFixed(1))
+          } : null,
+          recommendedMetal: METALS.find(m => m.id === state.selectedMetal)?.name,
+          capsulePieces: state.capsule
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'my-capsule-wardrobe.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded my-capsule-wardrobe.json!');
+      });
+
+      document.getElementById('clearCapsuleBtn').addEventListener('click', () => {
+        state.capsule = [];
+        saveCapsuleToStorage();
+        renderCapsuleBoard();
+        showToast('Cleared Capsule Wardrobe.');
       });
 
       document.getElementById('resetHairBtn').addEventListener('click', () => {
@@ -2986,7 +3527,8 @@
 
       window.addEventListener('resize', renderHarmonyWheel);
 
-      // Boot Studio
+      // Initialize Default Archetype slots first, then compute profile & portrait
+      switchArchetype('twoPiece', true);
       loadDefaultDemoPortrait();
     });
   </script>
